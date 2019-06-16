@@ -1,0 +1,19 @@
+Welcome to the Unlit_WF_ShaderSuite wiki!
+
+## Overview
+UnlitWF_ShaderShuite は、Unity/VRChat での利用を想定した汎用シェーダパックです。
+unitypackage には各種シェーダと、素材として利用可能な画像ファイル、サンプルシーンが含まれています。
+* UnlitWF / Untoon …… テクスチャに忠実に、しかし陰影やリムライトも活用したい欲張りトゥーンシェーダ
+* UnlitWF / FakeFur …… フィン型の装飾を行う軽量ファーシェーダ
+* UnlitWF / MatcapShadows …… 陰と光沢を一枚の matcap で制御する Unlit ベースの軽量シェーダ
+
+## Download
+安定版と開発版の2系統でリリースされています。
+
+### 安定版(stable branch)
+[Unlit_WF_ShaderSuite_20190601_ForVket3](https://github.com/whiteflare/Unlit_WF_ShaderSuite/releases/tag/Unlit_WF_ShaderSuite_20190601_ForVket3)
+
+こちらは「バーチャルマーケット3」(2019年9月下旬開催予定) に向けた UnlitWF および UnToon の 安定版 です。
+
+### 開発版(development branch)
+[Unlit_WF_ShaderSuite_20190601_ForVket3](https://github.com/whiteflare/Unlit_WF_ShaderSuite/releases/tag/Unlit_WF_ShaderSuite_20190601_ForVket3)
