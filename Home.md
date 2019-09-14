@@ -12,7 +12,7 @@ unitypackage には各種シェーダと、素材として利用可能な画像�
 安定版と開発版の2系統でリリースされています。
 
 ### 開発版(development branch)
-[Unlit_WF_ShaderSuite_20190824](https://github.com/whiteflare/Unlit_WF_ShaderSuite/releases/tag/Unlit_WF_ShaderSuite_20190824)
+[Unlit_WF_ShaderSuite_20190914](https://github.com/whiteflare/Unlit_WF_ShaderSuite/releases/tag/Unlit_WF_ShaderSuite_20190914)
 
 こちらは開発版です。新機能などはこの系統に取り込まれます。
 安定版から次の差異があります。
