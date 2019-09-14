@@ -14,9 +14,7 @@ unitypackage には各種シェーダと、素材として利用可能な画像�
 ### 開発版(development branch)
 [Unlit_WF_ShaderSuite_20190914](https://github.com/whiteflare/Unlit_WF_ShaderSuite/releases/tag/Unlit_WF_ShaderSuite_20190914)
 
-こちらは開発版です。新機能などはこの系統に取り込まれます。
-安定版から次の差異があります。
-NormalMap Secondary / Metallic Secondary / Lightmap / GPU Instancing / Mobile edition / Tessellation / Fresnel alpha /  WF_Gem_Transparent / WF_UnToon_PowerCap
+最新の機能を含めた開発版です。
 
 ### 過去の安定版(stable branch)
 [Unlit_WF_ShaderSuite_20190601_ForVket3](https://github.com/whiteflare/Unlit_WF_ShaderSuite/releases/tag/Unlit_WF_ShaderSuite_20190601_ForVket3)
