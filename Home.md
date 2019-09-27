@@ -18,7 +18,7 @@ unitypackage には各種シェーダと、素材として利用可能な画像�
 
 ### 最新版(latest release)
 
-[Unlit_WF_ShaderSuite_20190914](https://github.com/whiteflare/Unlit_WF_ShaderSuite/releases/tag/Unlit_WF_ShaderSuite_20190914)
+[Unlit_WF_ShaderSuite_20190927](https://github.com/whiteflare/Unlit_WF_ShaderSuite/releases/tag/Unlit_WF_ShaderSuite_20190927)
 
 ### スナップショット(stable branch)
 
