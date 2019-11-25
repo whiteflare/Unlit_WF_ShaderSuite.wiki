@@ -18,13 +18,7 @@ unitypackage には各種シェーダと、素材として利用可能な画像�
 
 ### 最新版(latest release)
 
-[Unlit_WF_ShaderSuite_20191027](https://github.com/whiteflare/Unlit_WF_ShaderSuite/releases/tag/Unlit_WF_ShaderSuite_20191027)
-
-### スナップショット(stable branch)
-
-[Unlit_WF_ShaderSuite_20190601_ForVket3](https://github.com/whiteflare/Unlit_WF_ShaderSuite/releases/tag/Unlit_WF_ShaderSuite_20190601_ForVket3)
-
-こちらは「バーチャルマーケット3」(2019年9月下旬開催済) に向けた UnlitWF および UnToon の 安定版 です。2019/06/01時点から新機能を追加していないものです。バーチャルマーケット3のブース向けに用意したものなので、通常は開発版を使用していただけると良いと思います。
+[Unlit_WF_ShaderSuite_20191126](https://github.com/whiteflare/Unlit_WF_ShaderSuite/releases/tag/Unlit_WF_ShaderSuite_20191126)
 
 ## Tips
 UnToonでの影の設定方法 https://twitter.com/whiteflare_vrc/status/1161482292524716035
