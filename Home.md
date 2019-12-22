@@ -18,7 +18,7 @@ unitypackage には各種シェーダと、素材として利用可能な画像�
 
 ### 最新版(latest release)
 
-[Unlit_WF_ShaderSuite_20191126](https://github.com/whiteflare/Unlit_WF_ShaderSuite/releases/tag/Unlit_WF_ShaderSuite_20191126)
+[Unlit_WF_ShaderSuite_20191222](https://github.com/whiteflare/Unlit_WF_ShaderSuite/releases/tag/Unlit_WF_ShaderSuite_20191222)
 
 ## Tips
 UnToonでの影の設定方法 https://twitter.com/whiteflare_vrc/status/1161482292524716035
