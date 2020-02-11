@@ -3,9 +3,9 @@ Welcome to the Unlit_WF_ShaderSuite wiki!
 ## Overview
 UnlitWF_ShaderShuite は、Unity/VRChat での利用を想定した汎用シェーダパックです。
 unitypackage には各種シェーダと、素材として利用可能な画像ファイル、サンプルシーンが含まれています。
-- UnlitWF / UnToon ... simple and powerful ToonShader
-- UnlitWF / Gem ... simple GemShader
-- UnlitWF / FakeFur ... simple *Fake* FurShader
+- UnlitWF/UnToon ... simple and powerful ToonShader
+- UnlitWF/Gem ... simple GemShader
+- UnlitWF/FakeFur ... simple *Fake* FurShader
 
 ## Selling Points
 - 各機能をOFFにすると見た目がUnlitに非常に近くなります。Unlitからスタートして各種描画機能を追加してください。
