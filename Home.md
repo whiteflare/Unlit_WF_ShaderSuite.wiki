@@ -8,10 +8,9 @@ unitypackage には各種シェーダと、素材として利用可能な画像�
 - UnlitWF / FakeFur ... simple *Fake* FurShader
 
 ## Selling Points
-- Unlit と同様に、テクスチャを忠実に描画することを基本指針としています。
-- ライトの影響を限定することができ、暗いシーンでの明度カットや、色調ブレンド率を調整することができます。
-- ToonShade, Matcap, RimLight, Outline などのトゥーンルックに基本的な機能はすべて含まれています。
-- 動的オブジェクトはもちろん、Lightmap にも対応しており静的オブジェクトにも使用いただけます。
+- 各機能をOFFにすると見た目がUnlitに非常に近くなります。Unlitからスタートして各種描画機能を追加してください。
+  - NormalMap, Matcap, ToonShade, RimLight, Outline, etc...
+- Lightmap / Baked GlobalIllumination に対応しています。
 
 ## Download
 
