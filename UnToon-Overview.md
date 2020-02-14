@@ -12,18 +12,25 @@ UnlitWF/UnToon は、Unlit に様々な描画効果を追加する発想で設�
 - gles3 - OpenGL ES3.0 (VRChat android platform, WebGL2.0)
 
 ## Features / UnToonの機能
-- (HSV) ColorChange
-- NormalMap
-  - 2nd(Detail) NormalMap
-- Matcap (Additive/Multiply)
-- ToonShade (TwoGraded)
-- RimLight
-- Emission
-  - constant Emission, or EmissiveScroll
-- ScreenTone Texture (Screen space texture blending)
-- Outline (NORMAL/EDGE)
-- AmbientOcclusion (reading AOMap/Lightmap)
-- support Baked GlobalIllumination
+- Unlitの名を含んでいますが暗いところでは暗くなります。ただし真っ黒になることはなく、最小限のテクスチャ描画が読める程度には明るくなります。
+- ライトを統合的に扱います。暗いDirectionalLightと明るいPointLightがあるとき、UnlitWF/UnToon はPointLight側をメイン光源として処理させます。
+- 豊富な描画機能
+  - (HSV) ColorChange
+  - NormalMap
+    - 2nd(Detail) NormalMap
+  - Metallic
+    - Metallic Reflection
+    - Metallic Specular
+    - 2nd CubeMap
+  - Matcap (Additive/Multiply)
+  - ToonShade (TwoGraded)
+  - RimLight
+  - Emission
+    - constant Emission, or EmissiveScroll
+  - ScreenTone Texture (Screen space texture blending)
+  - Outline (NORMAL/EDGE)
+  - AmbientOcclusion (reading AOMap/Lightmap)
+  - support Baked GlobalIllumination
 
 ## Not Supported / UnToonではサポートされていないもの
 - ShadowTexture
