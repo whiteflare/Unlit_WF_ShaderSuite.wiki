@@ -2,13 +2,16 @@
 
 UnlitWF/UnToon は、Unlit に様々な描画効果を追加する発想で設計された Unity/VRChat 想定の Toon Shader です。
 
-## Supported
+![image from gyazo](https://i.gyazo.com/1b0dc886461a90fee4b78cc324b06c70.png)
+モデル:[I-s(アイズ)ちゃん](https://booth.pm/ja/items/1572567) に UnlitWF/UnToon を適用したサンプルイメージです。
 
-### Devices
+# Supported
+
+## Rendering Devices
 - d3d11 - Direct3D 11 (VRChat PC platform)
 - gles3 - OpenGL ES3.0 (VRChat android platform, WebGL2.0)
 
-### Features / UnToonの機能
+## Features / UnToonの機能
 - (HSV) ColorChange
 - NormalMap
   - 2nd(Detail) NormalMap
@@ -22,13 +25,16 @@ UnlitWF/UnToon は、Unlit に様々な描画効果を追加する発想で設�
 - AmbientOcclusion (reading AOMap/Lightmap)
 - support Baked GlobalIllumination
 
-### Not Supported / UnToonではサポートされていないもの
+## Not Supported / UnToonではサポートされていないもの
 - ShadowTexture
   - receive (realtime) shadow はサポートされません。不要な realtime shadow が掛からないようにしています。
   - realtime spot light も ShadowTexture がサポートされないため、光の境界を描画することができず light の効果内は常に照らされます。
 - Directional Lightmap はサポートされず、NormalMapは常にrealtimeなblendを行います。
 
-### Variants
+![image from gyazo](https://i.gyazo.com/436287eb515c15d7c9378816d1911ee3.png)
+モデル:[山犬ちゃん](https://booth.pm/ja/items/1404813) に UnlitWF/UnToon を適用したサンプルイメージです。
+
+# Variants
 
 UnToonには多数のバリアントがあります。
 
