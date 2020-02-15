@@ -54,3 +54,17 @@ Culling を操作できるバリアントでは `Cull Mode` も現れます。`C
   - BLEND では1stノーマルと2ndノーマルを混合します
   - SWITCH では1stノーマルを使用せず2ndノーマルに切り替えます
 - 2ndノーマルマップは効果範囲をマスクテクスチャで指定することができます。`2ndノーマルのマスク` にマスクを設定してください。
+
+## Metallic
+
+金属表現についての設定です。Reflection と Specular の設定ができます。
+
+[![Image from Gyazo](https://i.gyazo.com/fb31843dcf1a5f55eaf821c7aa877459.png)](https://gyazo.com/fb31843dcf1a5f55eaf821c7aa877459)
+
+- `メタリック強度` は 0 が非金属、1 が金属となるパラメータです。Standard Shader での Metallic パラメータに相当します。
+- `滑らかさ` は 0 が荒い、1 が滑らかとなるパラメータです。Standard Shader での Smoothness パラメータに相当します。UnToon では Reflection 用と Specular 用にそれぞれの Smoothness を設定できます。
+- `MetallicSmoothnessマップ` は Standard Shader でも用いられるメタリックマップ(RチャンネルにMetallic、AチャンネルにSmoothness)を指定できます。
+- Metallic Secondary では、ReflectionProbeからの環境マップではなく独自のCubeMapを設定できます。
+  - OFF では `キューブマップ` を使いません。
+  - ADDITION では環境マップと `キューブマップ` を加算合成して使用します。
+  - ONLY_SECOND_MAP では、環境マップは使用せず `キューブマップ` のみを使用します。
