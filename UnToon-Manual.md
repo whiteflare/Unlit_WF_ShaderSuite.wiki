@@ -118,6 +118,17 @@ Matcapについての設定です。UnToonでは MEDIAN_CAP, LIGHT_CAP, SHADOW_C
   - **CONSTANT** スクロールせず、常に最大出力で Emission を適用します。
   - **STANDARD** Emission 設定に応じて、光る部分をスクロールさせます。
 
+## Outline
+
+アウトラインについての設定です。
+
+[![Image from Gyazo](https://i.gyazo.com/a1de7555d3413cd108426aa525ac01d7.png)](https://gyazo.com/a1de7555d3413cd108426aa525ac01d7)
+
+- アウトラインの描画方法を `線の種類` から選択できます。
+  - **NORMAL** メッシュの法線方向に沿ってアウトラインを膨らませる、通常の描画方法です。
+  - **EDGE** ハードエッジに強いアウトラインの描画方法です。
+- `カメラから遠ざける` を調整することで、アウトラインのメッシュを近づけたり遠ざけたりすることができます。
+
 ## Ambient Occlusion
 
 Occlusion Map と Lightmap の設定です。
