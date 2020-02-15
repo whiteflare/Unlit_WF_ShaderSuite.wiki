@@ -27,3 +27,15 @@ Culling を操作できるバリアントでは `Cull Mode` も現れます。`C
 - `他の物体に影を落とす` は、SkinnedMeshRenderer の `Cast Shadows` と同様の設定項目です。チェックを外すと影を落としません。
 
 [![Image from Gyazo](https://i.gyazo.com/e2fb497856bcdc81c22f071055e836f8.png)](https://gyazo.com/e2fb497856bcdc81c22f071055e836f8)
+
+## Transparent Alpha
+
+透過についての設定です。
+- `アルファソース` では、透過に使用するAlpha値の参照先を指定できます。
+  - MAIN_TEX_ALPHA は `Main Texture` および `Color` のAlpha値で透過します。
+  - MASK_TEX_RED は `アルファマスク` のRチャンネルを参照します。
+  - MASK_TEX_ALPHA は `アルファマスク` のAチャネルを参照します。
+- `アルファ強度` は、透過具合の調整用です。0で透明、値が大きくなるほど不透明に近くなります。
+- `フレネル強度` は、浅い角度で面をみたときの透過具合を調整します。0では調整なし、値が大きくなるほど浅い角度で不透明に近くなります。
+
+[![Image from Gyazo](https://i.gyazo.com/c753ebb0253f1e5a8d75e8825b1fa77d.png)](https://gyazo.com/c753ebb0253f1e5a8d75e8825b1fa77d)
