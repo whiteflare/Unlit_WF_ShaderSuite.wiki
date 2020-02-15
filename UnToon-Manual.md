@@ -96,3 +96,49 @@ Matcapについての設定です。UnToonでは MEDIAN_CAP, LIGHT_CAP, SHADOW_C
 - `アンチシャドウマスク` は、影のかかりにくい部分を白色、そうではない部分を黒色としたマスクテクスチャを指定します。
   - もっぱらアバターの顔に影をかけないよう指定するためのマスクテクスチャです。
   - 顔マテリアルが他と独立しているのであれば、テクスチャは指定せず `マスク反転` をチェックするだけでも効果があります。(テクスチャ未指定=黒色の状態にてマスク反転するので、全域が白色となり影がかかりにくくなる)
+
+## RimLight
+
+リムライトの設定です。
+
+[![Image from Gyazo](https://i.gyazo.com/9e65fb2e843ab80b506b758657b26702.png)](https://gyazo.com/9e65fb2e843ab80b506b758657b26702)
+
+- `混合タイプ` を ADD(加算合成) と ALPHA(ブレンド) から選ぶことができます。
+- UnToon ではリムライトの強度を「上」「横」「下」それぞれで設定することが可能です。
+
+## Emission
+
+エミッションと EmissiveScroll の設定です。
+
+[![Image from Gyazo](https://i.gyazo.com/714459ea0e0dd722bb1e94188fcb5a40.png)](https://gyazo.com/714459ea0e0dd722bb1e94188fcb5a40)
+
+- Emission Map および Emission Color を `Emission` に設定してください。
+- `混合タイプ` を ADD(加算合成) と ALPHA(ブレンド) から選ぶことができます。
+- EmissiveScroll の `波形` を数種類から選ぶことができます。
+  - **CONSTANT** スクロールせず、常に最大出力で Emission を適用します。
+  - **STANDARD** Emission 設定に応じて、光る部分をスクロールさせます。
+
+## Ambient Occlusion
+
+Occlusion Map と Lightmap の設定です。
+
+[![Image from Gyazo](https://i.gyazo.com/fb8ebb84a72443ab064526ab9339a39e.png)](https://gyazo.com/fb8ebb84a72443ab064526ab9339a39e)
+
+- `オクルージョンマップ` に Occlusion Map を設定してください。
+- Lightmap static を付与したメッシュであればライトマップを読み取ることができます。`ライトマップも使用する` にチェックを入れてください。
+- オクルージョンマップやライトマップの合成にて `明るさ` と `コントラスト` を調整できます。
+
+## Lit Advance
+
+ライティングに関する追加の設定です。通常は変更する必要はありません。
+
+[![Image from Gyazo](https://i.gyazo.com/624db0d696757e3b304313cc13ecf57f.png)](https://gyazo.com/624db0d696757e3b304313cc13ecf57f)
+
+- `太陽光のモード` では、マテリアルが基準とする Realtime Light を選ぶことができます。
+  - **AUTO** ワールドに配置されたライトを元に自動で Realtime Light を選択します。
+  - **ONLY_DIRECTIONAL_LIT** ワールド内の Realtime Directional Light、厳密には Light0 を基準にします。
+  - **ONLY_POINT_LIT** ワールド内の Realtime Directional Light、厳密には Light1 を基準にします。
+  - **CUSTOM_WORLDSPACE** 下欄 `カスタム太陽の方角` `カスタム太陽の高度` で指定されたワールド方向を光源として扱います。
+  - **CUSTOM_LOCALSPACE** 下欄 `カスタム太陽の方角` `カスタム太陽の高度` で指定されたローカル方向を光源として扱います。
+- `逆光補正しない` にチェックすると、光源方向による ToonShade と RimLight の補正をしません。
+  - ワールド構造物のように、static かつ大きなメッシュである場合にはチェック推奨です。
