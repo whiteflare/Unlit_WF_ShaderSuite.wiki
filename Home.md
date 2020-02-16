@@ -8,8 +8,6 @@ unitypackage には各種シェーダと、素材として利用可能な画像�
 - UnlitWF/FakeFur ... simple *Fake* FurShader
 
 ## Download
-
-### 最新版(latest release)
 https://github.com/whiteflare/Unlit_WF_ShaderSuite/releases
 
 ## Selling Points
