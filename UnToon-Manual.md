@@ -122,7 +122,7 @@ Matcapについての設定です。UnToonでは MEDIAN_CAP, LIGHT_CAP, SHADOW_C
 
 アウトラインについての設定です。
 
-[![Image from Gyazo](https://i.gyazo.com/a1de7555d3413cd108426aa525ac01d7.png)](https://gyazo.com/a1de7555d3413cd108426aa525ac01d7)
+[![Image from Gyazo](https://i.gyazo.com/3eb29d57be3de94dd94368f4f755eebe.png)](https://gyazo.com/3eb29d57be3de94dd94368f4f755eebe)
 
 - アウトラインの描画方法を `線の種類` から選択できます。
   - **NORMAL** メッシュの法線方向に沿ってアウトラインを膨らませる、通常の描画方法です。
