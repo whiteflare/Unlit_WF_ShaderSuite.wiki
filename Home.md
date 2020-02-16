@@ -17,11 +17,8 @@ https://github.com/whiteflare/Unlit_WF_ShaderSuite/releases
 
 ## Documentation
 
-- [UnToon-Overview](https://github.com/whiteflare/Unlit_WF_ShaderSuite/wiki/UnToon-Overview)
-UnToonの概要
-- [UnToon-Manual](https://github.com/whiteflare/Unlit_WF_ShaderSuite/wiki/UnToon-Manual)
-UnToonの設定方法について
-- [UnToon-Tips](https://github.com/whiteflare/Unlit_WF_ShaderSuite/wiki/UnToon-Tips)
-UnToonの豆知識、小技などの紹介
-- [UnToon-Redistribution](https://github.com/whiteflare/Unlit_WF_ShaderSuite/wiki/UnToon-Redistribution)
-UnlitWFを再配布するときの解説
+- UnlitWF/UnToon
+  - [Overview](https://github.com/whiteflare/Unlit_WF_ShaderSuite/wiki/UnToon-Overview) UnToonの概要
+  - [Manual](https://github.com/whiteflare/Unlit_WF_ShaderSuite/wiki/UnToon-Manual) UnToonの設定方法について
+  - [Tips](https://github.com/whiteflare/Unlit_WF_ShaderSuite/wiki/UnToon-Tips) UnToonの豆知識、小技などの紹介
+  - [Redistribution](https://github.com/whiteflare/Unlit_WF_ShaderSuite/wiki/UnToon-Redistribution) UnlitWFを再配布するときの解説
