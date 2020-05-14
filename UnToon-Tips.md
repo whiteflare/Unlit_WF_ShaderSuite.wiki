@@ -25,9 +25,25 @@ UnToon には `影色を自動設定する` ボタンがあります。
 - 1影色：ベース色から、色相を原色(赤緑青)に近付け、彩度を少し上げた色。
 - 2影色：1影色に、さらに明度を少し下げた色。
 
-## 顔に影がかかりにくくなるように設定する
+## 顔に影が掛かりにくくなるように設定する
 
-[![Image from Gyazo](https://i.gyazo.com/ecd2e63ef4c560c784d5887932981b89.gif)](https://gyazo.com/ecd2e63ef4c560c784d5887932981b89)
+顔は凹凸が激しいため、とくに横からライトが当たった場合に影が掛かりがちになります。
+次の画像は「スノウエルフのお嬢様」の顔の **カスタム法線を無効化** した状態での参考画像です。
+
+[![Image from Gyazo](https://i.gyazo.com/cc93689acc8e7905292cefb5856a3664.png)](https://gyazo.com/cc93689acc8e7905292cefb5856a3664)
+
+UnToon には「アンチシャドウマスク」の機能があり、これで顔の部分を指定することで顔に影が掛かりにくくなるよう設定することができます。
+次の画像は、カスタム法線を無効化したまま、アンチシャドウマスクの機能で影をコントロールしています。
+
+[![Image from Gyazo](https://i.gyazo.com/00cc495274142692df127e8f8defcd8f.png)](https://gyazo.com/00cc495274142692df127e8f8defcd8f)
+
+アンチシャドウマスクを設定した状態でも、逆光になる場合は影が掛かります。
+
+[![Image from Gyazo](https://i.gyazo.com/341fe27029c9464963596384249f9db6.png)](https://gyazo.com/341fe27029c9464963596384249f9db6)
+
+設定は ToonShade の一番下から行います。マテリアル全域に設定する場合は、白いマスク画像を設定する代わりに『マスク反転』にチェックを入れるだけで設定できます。
+
+[![Image from Gyazo](https://i.gyazo.com/cb3e99a7124dffd6ba0e08f099452cd8.png)](https://gyazo.com/cb3e99a7124dffd6ba0e08f099452cd8)
 
 ## フルカラーのマスクを使用する
 
