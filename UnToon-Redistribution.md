@@ -17,7 +17,8 @@ UnlitWF を利用したマテリアルを作成しそれを配布した場合、
 UnlitWF の[リリースファイル](https://github.com/whiteflare/Unlit_WF_ShaderSuite/releases)として公開している unitypackage は、そのまま再配布が可能です。
 マテリアルをエクスポートした unitypackage とあわせて zip などにまとめ、相手方に渡すと良いです。
 
-なお、フルパッケージはサンプルや素材などが含まれておりサイズが大きいため `Unlit_WF_ShaderSuite_????????_Core.unitypackage` などの必須リソースをまとめたコアパッケージ版を再配布することを検討しても良いです。
+なお、フルパッケージはサンプルや素材などが含まれておりサイズが大きいため、もし気になる場合は `Unlit_WF_ShaderSuite_*_Core.unitypackage` などの必須リソースをまとめたコアパッケージ版を再配布すると良いでしょう。
+また UnlitWF/Gem のみをまとめた `Unlit_WF_ShaderSuite_*_GemOnly.unitypackage` も用意しています。ぜひご活用ください。
 
 ## 方法2. UnlitWF のリソースを同時にエクスポートして同梱する方法
 
