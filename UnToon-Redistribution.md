@@ -2,7 +2,53 @@
 
 ここでは UnlitWF(UnToon含む) を再配布する場合について解説します。
 
-## はじめに、ライセンスの解説
+## 再配布とは？
+
+UnlitWF を利用したマテリアルを作成しそれを配布した場合、インポート先の Unity プロジェクトにも UnlitWF を導入する必要があります。
+そこで UnlitWF は導入の手間を省くために、再配布可能なライセンスにて配布を行っています。
+
+再配布の方法は、おおきく2種類あります。
+
+1. UnlitWF の unitypackage を、そのまま zip などに同梱して相手方に渡す方法
+2. マテリアルをエクスポートする際、UnlitWF のリソースも同時にエクスポートし、unitypackage 内に同梱して相手方に渡す方法
+
+## 方法1. UnlitWF の unitypackage を、そのまま相手方に渡す
+
+UnlitWF の[リリースファイル](https://github.com/whiteflare/Unlit_WF_ShaderSuite/releases)として公開している unitypackage は、そのまま再配布が可能です。
+マテリアルをエクスポートした unitypackage とあわせて zip などにまとめ、相手方に渡すと良いです。
+
+なお、フルパッケージはサンプルや素材などが含まれておりサイズが大きいため `Unlit_WF_ShaderSuite_????????_Core.unitypackage` などの必須リソースをまとめたコアパッケージ版を再配布することを検討しても良いです。
+
+## 方法2. UnlitWF のリソースを同時にエクスポートして同梱する方法
+
+マテリアルをエクスポートする際、UnlitWF のリソースも同時にエクスポートします。
+
+### 再配布するべきファイル、不要なファイル
+
+UnlitWF の unitypackage にはシェーダとしての動作に必要なファイルの他にサンプル画像やREADMEなども含まれています。
+
+- 動作に必要 : `Shaders` フォルダの `*.shader` および `*.cginc`、それから `Editor` フォルダの `*.cs`
+- 動作に不要 : 上記以外のフォルダ配下およびドキュメント類
+
+UnlitWF は `Shaders` フォルダおよび `Editor` フォルダ以外は不要なように作成されています。
+著作権表示は `*.shader` と `*.cginc` に既に含まれています。LICENSE.txt や README.txt の同梱は、再配布にあたって含めなくても動作に影響はありません。
+
+### unitypackage で export するときの手順(例)
+
+1. export するフォルダを Project から選択します。
+自作のオブジェクトを含めたフォルダ、および Unlit_WF_ShaderSuite から `Shaders` と `Editor` の、合計3フォルダを選択します。
+2. 右クリックから `Export Package…` を選択します。
+3. `Exporting Package` の下部 `Include dependencies` のチェックを外します。
+4. `Export…` にて、unitypackage を保存します。
+
+フォルダを選択して export すると、その配下のファイルを unitypackage としてエクスポートすることができます。次図のようになるはずです。
+
+[![Image from Gyazo](https://i.gyazo.com/d7bfe60959107e0b348250772ed52a7d.png)](https://gyazo.com/d7bfe60959107e0b348250772ed52a7d)
+
+この状態から `Export…` することで、unitypackage に UnlitWF を同梱することができます。
+なお UnlitWF のサンプルとして付属の `Matcaps` フォルダ内の画像を他の場所にコピーせず使用している場合は、その画像も含めて export するとよいでしょう。
+
+## 付録. ライセンスの解説
 
 UnlitWF は MIT LICENSE にて配布されています。そのため、
 
@@ -18,28 +64,4 @@ UnlitWF は MIT LICENSE にて配布されています。そのため、
 - 免責 : 作者 (whiteflare) は UnlitWF の利用について一切の責任を負いません。
 
 といった条件にて利用することができます。
-
-## 再配布するべきファイル、不要なファイル
-
-UnlitWF の unitypackage にはシェーダとしての動作に必要なファイルの他にサンプル画像やREADMEなども含まれています。
-
-- 動作に必要 : `Shaders` フォルダの `*.shader` および `*.cginc`、それから `Editor` フォルダの `*.cs`
-- 動作に不要 : 上記以外のフォルダ配下およびドキュメント類
-
-UnlitWF は `Shaders` フォルダおよび `Editor` フォルダ以外は不要なように作成されています。
-著作権表示は `*.shader` と `*.cginc` に既に含まれています。LICENSE.txt や README.txt の同梱は、再配布にあたって含めなくても動作に影響はありません。
-
-## unitypackage で export するときの手順(例)
-
-1. export するフォルダを Project から選択します。
-自作のオブジェクトを含めたフォルダ、および Unlit_WF_ShaderSuite から `Shaders` と `Editor` の、合計3フォルダを選択します。
-2. 右クリックから `Export Package…` を選択します。
-3. `Exporting Package` の下部 `Include dependencies` のチェックを外します。
-4. `Export…` にて、unitypackage を保存します。
-
-フォルダを選択して export すると、その配下のファイルを unitypackage としてエクスポートすることができます。次図のようになるはずです。
-
-[![Image from Gyazo](https://i.gyazo.com/d7bfe60959107e0b348250772ed52a7d.png)](https://gyazo.com/d7bfe60959107e0b348250772ed52a7d)
-
-この状態から `Export…` することで、unitypackage に UnlitWF を同梱することができます。
-なお UnlitWF のサンプルとして付属の `Matcaps` フォルダ内の画像を他の場所にコピーせず使用している場合は、その画像も含めて export するとよいでしょう。
+再配布する際にも考慮していただけると幸いです。
