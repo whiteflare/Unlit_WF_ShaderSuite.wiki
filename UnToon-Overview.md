@@ -5,6 +5,11 @@ UnlitWF/UnToon は、Unlit に様々な描画効果を追加する発想で設�
 ![image from gyazo](https://i.gyazo.com/1b0dc886461a90fee4b78cc324b06c70.png)
 モデル:[I-s(アイズ)ちゃん](https://booth.pm/ja/items/1572567) に UnlitWF/UnToon を適用したサンプルイメージです。
 
+# Dynamic Sample
+
+Unity WebGL での動作サンプルです。UnlitWF/UnToon は WebGL でも動作します。
+https://whiteflare.github.io/Unlit_WF_ShaderSuite/
+
 # Supported
 
 ## Rendering Devices
