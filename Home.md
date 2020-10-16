@@ -24,4 +24,4 @@ https://github.com/whiteflare/Unlit_WF_ShaderSuite/releases
   - [Redistribution](https://github.com/whiteflare/Unlit_WF_ShaderSuite/wiki/UnToon-Redistribution) UnlitWFを再配布するときの解説
 
 - UnlitWF Material Tools
-  - [UnlitWF Material Tools Manual](https://github.com/whiteflare/Unlit_WF_ShaderSuite/wiki/UnlitWF-Material-Tools-Manual) マテリアルツールの概要
+  - [Manual](https://github.com/whiteflare/Unlit_WF_ShaderSuite/wiki/UnlitWF-Material-Tools-Manual) マテリアルツールの概要
