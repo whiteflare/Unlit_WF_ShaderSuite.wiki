@@ -49,22 +49,23 @@ Culling を操作できるバリアントでは `Cull Mode` も現れます。`C
 
 金属表現についての設定です。Reflection と Specular の設定ができます。
 
-[![Image from Gyazo](https://i.gyazo.com/fb31843dcf1a5f55eaf821c7aa877459.png)](https://gyazo.com/fb31843dcf1a5f55eaf821c7aa877459)
+[![Image from Gyazo](https://i.gyazo.com/d372f6735144936f685880acc24ca7e3.png)](https://gyazo.com/d372f6735144936f685880acc24ca7e3)
 
 - `メタリック強度` は 0 が非金属、1 が金属となるパラメータです。Standard Shader での Metallic パラメータに相当します。
 - `滑らかさ` は 0 が荒い、1 が滑らかとなるパラメータです。Standard Shader での Smoothness パラメータに相当します。UnToon では Reflection 用と Specular 用にそれぞれの Smoothness を設定できます。
 - `MetallicSmoothnessマップ` は Standard Shader でも用いられるメタリックマップ(RチャンネルにMetallic、AチャンネルにSmoothness)を指定できます。
+- `Roughnessマップ` は、Standard Shader (Autodesk Interactive) でも用いられるラフネスマップを指定できます。Roughnessマップと MetallicSmoothnessマップは併用可能で、Autodesk Interactive で使用できる MetallicMap + RoughnessMap を流用できます。
 - Metallic Secondary では、ReflectionProbeからの環境マップではなく独自のCubeMapを設定できます。
   - OFF では `キューブマップ` を使いません。
   - ADDITION では環境マップと `キューブマップ` を加算合成して使用します。
   - ONLY_SECOND_MAP では、環境マップは使用せず `キューブマップ` のみを使用します。
-- `モノクロ反射` をチェックすると、環境マップ/キューブマップの明度のみ反映し、色彩は Albedo をそのまま用います。チェックを外すと環境マップ/キューブマップの色彩をブレンドした色が反射光となります。
+- `モノクロ反射` を 0 にすると、環境マップ/キューブマップの明度のみ反映し、色彩は Albedo をそのまま用います。1 にすると環境マップ/キューブマップの色彩をブレンドした色が反射光となります。
 
 ## Light Matcap
 
 Matcapについての設定です。UnToonでは MEDIAN_CAP, LIGHT_CAP, SHADOW_CAP の3種類の Matcap を扱うことができます。
 
-[![Image from Gyazo](https://i.gyazo.com/621296c385263093b2a507e1f3d38abf.png)](https://gyazo.com/621296c385263093b2a507e1f3d38abf)
+[![Image from Gyazo](https://i.gyazo.com/4d08a65a56d602a66849159ca7a38cdd.png)](https://gyazo.com/4d08a65a56d602a66849159ca7a38cdd)
 
 - `matcapタイプ` から Matcap の種類を選んでください。以下の3種類を使うことができます。
   - **MEDIAN_CAP** 灰色を基準とした、加算合成(減算合成も)を行う matcap
@@ -72,6 +73,7 @@ Matcapについての設定です。UnToonでは MEDIAN_CAP, LIGHT_CAP, SHADOW_C
   - **SHADE_CAP** 白色を基準とした、乗算合成を行う matcap
 - matcap画像は `matcapサンプラ` にて指定してください。
 - `matcap色調整` では、matcapサンプラの色調を調整できます。
+- `視差(Parallax) は matcap の視差について調整できます。1 にすると右目左目で光沢の位置が変化します。0 にすると右目左目で位置が変化しません。金属光沢を matcap で表現する時は大きめの値に、影を matcap で表現する時は小さめの値にすることがおすすめです。シングルパスステレオではない場合は無効です。
 
 ## ToonShade
 
@@ -91,32 +93,51 @@ Matcapについての設定です。UnToonでは MEDIAN_CAP, LIGHT_CAP, SHADOW_C
 
 リムライトの設定です。
 
-[![Image from Gyazo](https://i.gyazo.com/9e65fb2e843ab80b506b758657b26702.png)](https://gyazo.com/9e65fb2e843ab80b506b758657b26702)
+[![Image from Gyazo](https://i.gyazo.com/7ed6deafd325cd8352cbc48eca75d392.png)](https://gyazo.com/7ed6deafd325cd8352cbc48eca75d392)
 
 - `混合タイプ` を ADD(加算合成) と ALPHA(ブレンド) から選ぶことができます。
 - UnToon ではリムライトの強度を「上」「横」「下」それぞれで設定することが可能です。
+
+## Decal Texture
+
+デカールテクスチャの設定です。Detail Albedo などの詳細マップを使用できます。
+
+[![Image from Gyazo](https://i.gyazo.com/ec2a38042b420ce8d429cf359e2eafa3.png)](https://gyazo.com/ec2a38042b420ce8d429cf359e2eafa3)
+
+- `Decal Texture` にテクスチャを設定してください。Tiling と Offset を MainTexture とは別に指定できます。
+- `UVタイプ` にて Decal Texture の座標系を選ぶことができます。
+    - UV1: MainTextureと同じUV座標系で描画します。
+    - UV2: UV2の座標系で描画します。
+    - SKYBOX: SkyBoxのような天球座標系で描画します。Decal Texture は Latitude-Longitude 型レイアウトとして扱われます。
+- `混合タイプ` では、Decal Texture のブレンド方法を指定できます。
+    - ALPHA: アルファブレンド
+    - ADD: 加算合成
+    - MUL: 乗算合成
 
 ## Emission
 
 エミッションと EmissiveScroll の設定です。
 
-[![Image from Gyazo](https://i.gyazo.com/714459ea0e0dd722bb1e94188fcb5a40.png)](https://gyazo.com/714459ea0e0dd722bb1e94188fcb5a40)
+[![Image from Gyazo](https://i.gyazo.com/4feb8e6eed71bbfe23fcf64b5afb1efc.png)](https://gyazo.com/4feb8e6eed71bbfe23fcf64b5afb1efc)
 
 - Emission Map および Emission Color を `Emission` に設定してください。
 - `混合タイプ` を ADD(加算合成) と ALPHA(ブレンド) から選ぶことができます。
 - EmissiveScroll の `波形` を数種類から選ぶことができます。
-  - **CONSTANT** スクロールせず、常に最大出力で Emission を適用します。
-  - **STANDARD** Emission 設定に応じて、光る部分をスクロールさせます。
+  - **CONSTANT** スクロールせず、常に最大出力で Emission を適用します。Standard Shader での Emission 設定の代替として使用できます。
+  - **STANDARD**, **SAWTOOTH**. **SIN_WAVE** Emission 設定に応じて、光る部分をスクロールさせます。
+- `方向の種類` では、スクロールするときの座標系を WORLD_SPACE(ワールド空間) と LOCAL_SPACE(ローカル空間) から選ぶことができます。
+- `Bake Intensity` は、Emission 設定をライトベイクする際の強度調整パラメータです。値を大きくすると、より明るくベイクされます。
 
 ## Outline
 
 アウトラインについての設定です。
 
-[![Image from Gyazo](https://i.gyazo.com/3eb29d57be3de94dd94368f4f755eebe.png)](https://gyazo.com/3eb29d57be3de94dd94368f4f755eebe)
+[![Image from Gyazo](https://i.gyazo.com/dd354b578f1dd15bba73f06bd0c76ffe.png)](https://gyazo.com/dd354b578f1dd15bba73f06bd0c76ffe)
 
 - アウトラインの描画方法を `線の種類` から選択できます。
   - **NORMAL** メッシュの法線方向に沿ってアウトラインを膨らませる、通常の描画方法です。
   - **EDGE** ハードエッジに強いアウトラインの描画方法です。
+- アウトラインの色を `線色テクスチャ` から指定することもできます(UVはMainTextureと同じ)。ブレンド強度は `線色テクスチャとブレンド` にて調整してください。
 - `カメラから遠ざける` を調整することで、アウトラインのメッシュを近づけたり遠ざけたりすることができます。
 
 ## Ambient Occlusion
@@ -147,7 +168,7 @@ UnToonのライト応答特性は、次のようにクランプ付き１次関�
 
 ライティングに関する追加の設定です。通常は変更する必要はありません。
 
-[![Image from Gyazo](https://i.gyazo.com/624db0d696757e3b304313cc13ecf57f.png)](https://gyazo.com/624db0d696757e3b304313cc13ecf57f)
+[![Image from Gyazo](https://i.gyazo.com/90a7c3dc03b9c18dc33ffc99c857d201.png)](https://gyazo.com/90a7c3dc03b9c18dc33ffc99c857d201)
 
 - `太陽光のモード` では、マテリアルが基準とする Realtime Light を選ぶことができます。
   - **AUTO** ワールドに配置されたライトを元に自動で Realtime Light を選択します。
@@ -157,3 +178,5 @@ UnToonのライト応答特性は、次のようにクランプ付き１次関�
   - **CUSTOM_LOCALSPACE** 下欄 `カスタム太陽の方角` `カスタム太陽の高度` で指定されたローカル方向を光源として扱います。
 - `逆光補正しない` にチェックすると、光源方向による ToonShade と RimLight の補正をしません。
   - ワールド構造物のように、static かつ大きなメッシュである場合にはチェック推奨です。
+- `メッシュ原点を取得しない` にチェックすると、一部の処理でメッシュ原点を取得しないようになります。
+  - Batching Static を付与したメッシュ(バッチ処理にて原点位置が変わってしまう)である場合にはチェック推奨です。
