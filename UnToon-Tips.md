@@ -92,3 +92,12 @@ WF_UnToon_Custom_OffsetOutline_Opaque を使用した場合
 WF_UnToon_Custom_OffsetOutline_Opaque では、アウトラインの ZOffset だけでなく、メインメッシュの ZOffset も変化させることができます。食い込んでいる側のメッシュを僅かにカメラ側に引き出すことによりアウトラインが見栄え良くなります。
 
 [![Image from Gyazo](https://i.gyazo.com/1de138c633056cc48fb7f54a25a05313.png)](https://gyazo.com/1de138c633056cc48fb7f54a25a05313)
+
+
+# Decal Texture の活用 (SKYBOX)
+
+UnToon の Decal Texture で使用できるUVタイプに `SKYBOX` があります。これを用いると、メッシュの一部分に擬似的なスカイボックスを描画できます。
+
+[![Image from Gyazo](https://i.gyazo.com/ee7251b0dee2d42417c0c928d145b64b.png)](https://gyazo.com/ee7251b0dee2d42417c0c928d145b64b)
+
+[![Image from Gyazo](https://i.gyazo.com/4c331c5131b2284e5bebf627ab49fb1e.png)](https://gyazo.com/4c331c5131b2284e5bebf627ab49fb1e)
