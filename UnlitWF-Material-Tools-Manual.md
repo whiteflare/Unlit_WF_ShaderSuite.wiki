@@ -41,3 +41,19 @@ UnlitWF にはマテリアルの設定・調整を行う Unity 拡張ツール�
 このツールで行う変更は、シェーダのインスペクタで「このマテリアルは古いバージョンで作成されたようです。最新版に変換しますか？」に **Fix Now** した場合と同じ変更です。このツールでは複数マテリアルを一括選択して変更するために用意されています。
 
 [![Image from Gyazo](https://i.gyazo.com/41630c44caf1cd741fb7fce16e3f53a0.png)](https://gyazo.com/41630c44caf1cd741fb7fce16e3f53a0)
+
+
+# Switch DebugView Shader
+
+マテリアルを一時的にデバッグ用シェーダへ変更します。なお、この機能はマテリアルのコンテキストメニュー(Inspectorの歯車マーク)からも呼び出すことができます。
+
+[![Image from Gyazo](https://i.gyazo.com/a46d424d66015dabe967a390c7506730.png)](https://gyazo.com/a46d424d66015dabe967a390c7506730)
+
+DebugView では UV や法線など様々な数値を可視化できます。
+
+[![Image from Gyazo](https://i.gyazo.com/bdb9c6da597708fb10a6065828aa16a7.png)](https://gyazo.com/bdb9c6da597708fb10a6065828aa16a7)
+
+シェーダを元に戻すときには `Switch Prev Shader` ボタンを押してください。元のシェーダへと切り替わります。
+元のシェーダは UnlitWF/UnToon だけでなく、StandardShader や他シェーダからも切り替え・切り戻し可能です。ご活用ください。
+
+[![Image from Gyazo](https://i.gyazo.com/89e5825fb86399bbaa84017a642fc2fa.png)](https://gyazo.com/89e5825fb86399bbaa84017a642fc2fa)
