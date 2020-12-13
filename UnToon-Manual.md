@@ -75,6 +75,19 @@ Matcapについての設定です。UnToonでは MEDIAN_CAP, LIGHT_CAP, SHADOW_C
 - `matcap色調整` では、matcapサンプラの色調を調整できます。
 - `視差(Parallax)` は matcap の視差について調整できます。1 にすると右目左目で光沢の位置が変化します。0 にすると右目左目で位置が変化しません。金属光沢を matcap で表現する時は大きめの値に、影を matcap で表現する時は小さめの値にすることがおすすめです。シングルパスステレオではない場合は無効です。
 
+## Lame
+
+表面にラメ(Lamé, 金属粉)を追加します。
+
+[![Image from Gyazo](https://i.gyazo.com/3bfc35529b6eb4c49c9d5788dc29f8c6.png)](https://gyazo.com/3bfc35529b6eb4c49c9d5788dc29f8c6)
+
+- `ラメ色` ではラメの基本色を指定します。実際に描画されるラメの色は `ラメ色.RGB ± ランダム色パラメタ.RGB` で、さらにこれに強度を考慮した色が画面に描画されます。
+- `スケール` ではラメの大きさ、`密度` はラメの量を調整できます。
+- `きらきら` を強くすると、ラメの光量がより強まります。
+- `距離フェード開始` は、ラメが見える最大距離を指定します。カメラとメッシュの距離が指定された距離以上になるとラメの効果は弱まり、最終的には不可視になります。
+- `スポットフェード強度` は、ラメの見える範囲を指定します。強くするとカメラに対して正面を向いたラメのみが見えるようになります。
+- `アニメ速度` は、ラメの明滅速度を指定します。値が大きいほど周期が短くなります。値が `0` のとき、明滅せず常に可視になります。
+
 ## ToonShade
 
 階調影についての設定です。
@@ -109,10 +122,15 @@ Matcapについての設定です。UnToonでは MEDIAN_CAP, LIGHT_CAP, SHADOW_C
     - UV1: MainTextureと同じUV座標系で描画します。
     - UV2: UV2の座標系で描画します。
     - SKYBOX: SkyBoxのような天球座標系で描画します。Decal Texture は Latitude-Longitude 型レイアウトとして扱われます。
+    - ANGEL_RING: エンジェルリング matcap 用の座標系です。Y座標を `UV2.y` から参照するUTS互換形式です。`UV2.y` との混合強度は `Custom Parameter 1` で指定します。
 - `混合タイプ` では、Decal Texture のブレンド方法を指定できます。
     - ALPHA: アルファブレンド
-    - ADD: 加算合成
-    - MUL: 乗算合成
+    - ADD: 加算合成 `base.rgb + decal.rgb`
+    - MUL: 乗算合成 `base.rgb * decal.rgb`
+    - ADD_AND_SUB: 加算合成の亜種で、零点が黒ではなく灰色のものです。 `base.rgb + decal.rgb - GRAY.rgb`
+    - SCREEN: スクリーン合成 `1 - (1 - base,rgb) * (1 - decal.rgb)`
+    - OVERLAY: オーバーレイ合成 `lerp(2 * base.rgb * decal.rgb, 1 - 2 * (1 - base.rgb) * (1 - decal.rgb), step(calcBrightness(base.rgb), 0.5))`
+    - HARD_LIGHT: ハードライト合成 `lerp(2 * base.rgb * decal.rgb, 1 - 2 * (1 - base.rgb) * (1 - decal.rgb), step(calcBrightness(decal.rgb), 0.5))`
 
 ## Emission
 
