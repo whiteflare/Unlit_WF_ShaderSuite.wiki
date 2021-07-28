@@ -1,1 +1,26 @@
 # UnlitWF/UnToon を Unity2019 に移行するときの手引き
+
+Unity2018 の UnlitWF/UnToon では、各種機能のON/OFFに変数+if分岐を使用していました。<br>
+それに対し Unity2019 では `shader_feature_local` が導入されたため、各種機能のON/OFFにはローカルキーワードを使用するよう変更しています。
+
+Unity2018 にて作成したマテリアルにはローカルキーワードが設定されていないため、Unity2019 に移行するにあたりマテリアルの変換が必要になります。<br>
+手順は次のとおりです。
+
+### 1. 変換対象のマテリアルを unity2019 にて確認
+
+変換前のマテリアルを unity2019 で確認してもマテリアルエラーにはなりませんが、Metallic, ToonShade, RimLight などの各種機能はOFFになっているように見えます。これは各機能をONにするためのキーワードが設定されていないためです。<br>
+[![Image from Gyazo](https://i.gyazo.com/7fbe3557566886212a37243347a9943f.png)](https://gyazo.com/7fbe3557566886212a37243347a9943f)
+
+### 2. 変換対象のマテリアルを Inspector で表示する
+
+キーワードの設定は、UnlitWF の拡張インスペクタが自動で行います。マテリアルを Inspector で開くと即座にキーワードが設定されて各機能のON/OFFが整理されます。<br>
+[![Image from Gyazo](https://i.gyazo.com/be54ca33864972c0bc255240ca36a244.png)](https://gyazo.com/be54ca33864972c0bc255240ca36a244)<br>
+[![Image from Gyazo](https://i.gyazo.com/09947f7b87b94f072ed962b80fbace87.png)](https://gyazo.com/09947f7b87b94f072ed962b80fbace87)
+
+### 案B: マテリアルを一括で変換する
+
+Project からマテリアルを複数選択し、右クリック → `UnlitWF Material Tools` → `Migration material` を使用します。<br>
+[![Image from Gyazo](https://i.gyazo.com/c065872f43fbe3f6d265844d6aee7a54.png)](https://gyazo.com/c065872f43fbe3f6d265844d6aee7a54)
+
+Convert を押すと、マテリアル全てを変換します。<br>
+[![Image from Gyazo](https://i.gyazo.com/fcc8dea28740cf12f4380647eb381f52.png)](https://gyazo.com/fcc8dea28740cf12f4380647eb381f52)
