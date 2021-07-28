@@ -3,6 +3,7 @@
 Unity2018 の UnlitWF/UnToon では、各種機能のON/OFFに変数+if分岐を使用していました。<br>
 それに対し Unity2019 では `shader_feature_local` が導入されたため、各種機能のON/OFFにはローカルキーワードを使用するよう変更しています。
 
+
 ## マテリアルの変換手順
 
 変換前のマテリアルを unity2019 で確認してもマテリアルエラーにはなりませんが、Metallic, ToonShade, RimLight などの各種機能はOFFになっているように見えます。これは各機能をONにするためのキーワードがマテリアルにはまだ設定されていないためです。<br>
@@ -27,3 +28,19 @@ Convert を押すと、マテリアルが変換されます。<br>
 [![Image from Gyazo](https://i.gyazo.com/fcc8dea28740cf12f4380647eb381f52.png)](https://gyazo.com/fcc8dea28740cf12f4380647eb381f52)
 
 [![Image from Gyazo](https://i.gyazo.com/9827eaa7130a22571fa0cfeac8f16ae0.png)](https://gyazo.com/9827eaa7130a22571fa0cfeac8f16ae0)
+
+
+## VRCSDKの警告 `A Material on this avatar has custom shader keywords.` について
+
+各種機能のON/OFFにローカルキーワードを使用するようになったため、VRCSDK がマテリアルの警告を出してくるようになりました。
+
+[![Image from Gyazo](https://i.gyazo.com/45cc9b3fad1442bf5eec1543a2c3b6ba.png)](https://gyazo.com/45cc9b3fad1442bf5eec1543a2c3b6ba)
+
+VRCSDK の Shader Keyword Utility を使用するとマテリアルからキーワードが消去されるため、各種機能がOFFに変わったように見えます。
+この場合であっても上記の手順でマテリアルのキーワードをリフレッシュし、各種機能を復活させることができます。
+
+マテリアルから不要なキーワードを削除するツールも用意しています。マテリアルを右クリックして `UnlitWF Material Tools` → `Migration material` を選択します。<br>
+[![Image from Gyazo](https://i.gyazo.com/9c005bd8cd1988085b92ee91c10970b1.png)](https://gyazo.com/9c005bd8cd1988085b92ee91c10970b1)
+
+「ShaderKeywordsも一緒にクリアする」にチェックを入れて CleanUp ボタンを押すと、不要なキーワードがマテリアルから削除されます。<br>
+[![Image from Gyazo](https://i.gyazo.com/fd9f1e5bf38e8152ff1bef31b046b792.png)](https://gyazo.com/fd9f1e5bf38e8152ff1bef31b046b792)
