@@ -3,18 +3,19 @@
 Unity2018 の UnlitWF/UnToon では、各種機能のON/OFFに変数+if分岐を使用していました。<br>
 それに対し Unity2019 では `shader_feature_local` が導入されたため、各種機能のON/OFFにはローカルキーワードを使用するよう変更しています。
 
-Unity2018 にて作成したマテリアルにはローカルキーワードが設定されていないため、Unity2019 に移行するにあたりマテリアルの変換が必要になります。<br>
-手順は次のとおりです。
+## マテリアルの変換手順
 
-### 1. 変換対象のマテリアルを unity2019 にて確認
-
-変換前のマテリアルを unity2019 で確認してもマテリアルエラーにはなりませんが、Metallic, ToonShade, RimLight などの各種機能はOFFになっているように見えます。これは各機能をONにするためのキーワードが設定されていないためです。<br>
+変換前のマテリアルを unity2019 で確認してもマテリアルエラーにはなりませんが、Metallic, ToonShade, RimLight などの各種機能はOFFになっているように見えます。これは各機能をONにするためのキーワードがマテリアルにはまだ設定されていないためです。<br>
 [![Image from Gyazo](https://i.gyazo.com/7fbe3557566886212a37243347a9943f.png)](https://gyazo.com/7fbe3557566886212a37243347a9943f)
+
+変換手順は、マテリアルをひとつひとつ変換する案Aと、一括で変換する案Bを用意しました。
+すでに変換済みのマテリアルを再度変換しても問題ないようにしています。UnlitWF の各マテリアルを1回以上変換し、マテリアルにキーワードを設定してください。
 
 ### 案A: 変換対象のマテリアルを Inspector で表示する
 
 キーワードの設定は、UnlitWF の拡張インスペクタが自動で行います。マテリアルを Inspector で開くと即座にキーワードが設定されて各機能のON/OFFが整理されます。<br>
-[![Image from Gyazo](https://i.gyazo.com/be54ca33864972c0bc255240ca36a244.png)](https://gyazo.com/be54ca33864972c0bc255240ca36a244)<br>
+[![Image from Gyazo](https://i.gyazo.com/be54ca33864972c0bc255240ca36a244.png)](https://gyazo.com/be54ca33864972c0bc255240ca36a244)
+
 [![Image from Gyazo](https://i.gyazo.com/09947f7b87b94f072ed962b80fbace87.png)](https://gyazo.com/09947f7b87b94f072ed962b80fbace87)
 
 ### 案B: マテリアルを一括で変換する
@@ -24,3 +25,5 @@ Project からマテリアルを複数選択し、右クリック → `UnlitWF M
 
 Convert を押すと、マテリアルが変換されます。<br>
 [![Image from Gyazo](https://i.gyazo.com/fcc8dea28740cf12f4380647eb381f52.png)](https://gyazo.com/fcc8dea28740cf12f4380647eb381f52)
+
+[![Image from Gyazo](https://i.gyazo.com/9827eaa7130a22571fa0cfeac8f16ae0.png)](https://gyazo.com/9827eaa7130a22571fa0cfeac8f16ae0)
