@@ -52,12 +52,12 @@ Convert を押すと、マテリアルが変換されます。<br>
 
 [![Image from Gyazo](https://i.gyazo.com/45cc9b3fad1442bf5eec1543a2c3b6ba.png)](https://gyazo.com/45cc9b3fad1442bf5eec1543a2c3b6ba)
 
-VRCSDK の Shader Keyword Utility を使用するとマテリアルからキーワードが消去されるため、各種機能がOFFに変わったように見えます。
+VRCSDK の Shader Keyword Utility を使用するとマテリアルからキーワードが消去されるため、各種機能がOFFに変わったように見えます。<br>
 この場合であっても上記の手順でマテリアルのキーワードをリフレッシュし、各種機能を復活させることができます。
 
 ## 不要データの削除ツールについて
 
-UnlitWF では、マテリアルから不要なキーワードを削除するツールを用意しています。マテリアルの Inspector の最下部にある「マテリアルから不要データを削除」ボタンを押してください。不要なプロパティを削除すると同時に、キーワードもリフレッシュします。
+UnlitWF では、マテリアルから不要なキーワードを削除するツールを用意しています。マテリアルの Inspector の最下部にある「マテリアルから不要データを削除」ボタンを押してください。不要なプロパティを削除すると同時に、キーワードもリフレッシュします。<br>
 [![Image from Gyazo](https://i.gyazo.com/8a117f31c2b3aca21f6378ffa0759d19.png)](https://gyazo.com/8a117f31c2b3aca21f6378ffa0759d19)
 
 複数のマテリアルを一括で処理するツールも用意しています。マテリアルを右クリックして `UnlitWF Material Tools` → `Migration material` を選択します。<br>
