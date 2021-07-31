@@ -3,23 +3,38 @@
 Unity2018 の UnlitWF/UnToon では、各種機能のON/OFFに変数+if分岐を使用していました。<br>
 それに対し Unity2019 では `shader_feature_local` が導入されたため、各種機能のON/OFFにはローカルキーワードを使用するよう変更しています。
 
+## Unity2019への移行まとめ
+
+- Case1: これから Unity2018 のプロジェクトを Unity2019 にアップデートしようとしている
+  - 先に UnlitWF/UnToon の最新版をインポートして、その後に Unity2019 へアップデートしてください
+
+- Case2: Unity2019 のプロジェクトに、Unity2018 以前に作成した unitypackage をこれからインポートしようとしている
+  - UnlitWF/UnToon の最新版をインポートして、その後に unitypackage をインポートしてください
+
+- Case3: Unity2019 のプロジェクトに Unity2018 以前で作成された UnlitWF/UnToon のマテリアルが残っている
+  - UnlitWF/UnToon の最新版をインポートして、後述の方法でマテリアルごとに変換を行ってください
 
 ## マテリアルの変換手順
 
 変換前のマテリアルを unity2019 で確認してもマテリアルエラーにはなりませんが、Metallic, ToonShade, RimLight などの各種機能はOFFになっているように見えます。これは各機能をONにするためのキーワードがマテリアルにはまだ設定されていないためです。<br>
 [![Image from Gyazo](https://i.gyazo.com/7fbe3557566886212a37243347a9943f.png)](https://gyazo.com/7fbe3557566886212a37243347a9943f)
 
-変換手順は、マテリアルをひとつひとつ変換する案Aと、一括で変換する案Bを用意しました。
+そのためマテリアルを自動で変換するための仕組みを UnlitWF に追加しました。
+最新版をプロジェクトにインポートした後にインポートされたマテリアルは、自動で変換されて Unity2019 で使用可能になります。
+このため前述の Case1(2019にするタイミングでReimportAllが行われる) および Case2 (マテリアルがこれからimportされる) 場合は、自動変換が適用されます。
+一方、すでにマテリアルがインポートされている場合は、手動で変換する必要があります。
+
+手動変換の方法は、マテリアルをひとつひとつ変換する方法Aと、一括で変換する方法Bを用意しました。
 すでに変換済みのマテリアルを再度変換しても問題ないようにしています。UnlitWF の各マテリアルを1回以上変換し、マテリアルにキーワードを設定してください。
 
-### 案A: 変換対象のマテリアルを Inspector で表示する
+### 手動変換の方法A: 変換対象のマテリアルを Inspector で表示する
 
 キーワードの設定は、UnlitWF の拡張インスペクタが自動で行います。マテリアルを Inspector で開くと即座にキーワードが設定されて各機能のON/OFFが整理されます。<br>
 [![Image from Gyazo](https://i.gyazo.com/be54ca33864972c0bc255240ca36a244.png)](https://gyazo.com/be54ca33864972c0bc255240ca36a244)
 
 [![Image from Gyazo](https://i.gyazo.com/09947f7b87b94f072ed962b80fbace87.png)](https://gyazo.com/09947f7b87b94f072ed962b80fbace87)
 
-### 案B: マテリアルを一括で変換する
+### 手動変換の方法B: マテリアルを一括で変換する
 
 Project からマテリアルを複数選択し、右クリック → `UnlitWF Material Tools` → `Migration material` を使用します。<br>
 [![Image from Gyazo](https://i.gyazo.com/c065872f43fbe3f6d265844d6aee7a54.png)](https://gyazo.com/c065872f43fbe3f6d265844d6aee7a54)
@@ -40,7 +55,12 @@ Convert を押すと、マテリアルが変換されます。<br>
 VRCSDK の Shader Keyword Utility を使用するとマテリアルからキーワードが消去されるため、各種機能がOFFに変わったように見えます。
 この場合であっても上記の手順でマテリアルのキーワードをリフレッシュし、各種機能を復活させることができます。
 
-マテリアルから不要なキーワードを削除するツールも用意しています。マテリアルを右クリックして `UnlitWF Material Tools` → `Migration material` を選択します。<br>
+## 不要データの削除ツールについて
+
+UnlitWF では、マテリアルから不要なキーワードを削除するツールを用意しています。マテリアルの Inspector の最下部にある「マテリアルから不要データを削除」ボタンを押してください。不要なプロパティを削除すると同時に、キーワードもリフレッシュします。
+[![Image from Gyazo](https://i.gyazo.com/8a117f31c2b3aca21f6378ffa0759d19.png)](https://gyazo.com/8a117f31c2b3aca21f6378ffa0759d19)
+
+複数のマテリアルを一括で処理するツールも用意しています。マテリアルを右クリックして `UnlitWF Material Tools` → `Migration material` を選択します。<br>
 [![Image from Gyazo](https://i.gyazo.com/9c005bd8cd1988085b92ee91c10970b1.png)](https://gyazo.com/9c005bd8cd1988085b92ee91c10970b1)
 
 「ShaderKeywordsも一緒にクリアする」にチェックを入れて CleanUp ボタンを押すと、不要なキーワードがマテリアルから削除されます。<br>
