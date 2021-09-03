@@ -12,6 +12,15 @@
 
 [![Image from Gyazo](https://i.gyazo.com/66dd07e85e0c3b36bd7ab46340d3b404.png)](https://gyazo.com/66dd07e85e0c3b36bd7ab46340d3b404)
 
+### バリアントの切り替え
+
+インスペクタ最上段に、現在使用しているシェーダの説明が表示されます。
+
+[![Image from Gyazo](https://i.gyazo.com/2f4c69943177a39bc0ef7f02cce889c8.png)](https://gyazo.com/2f4c69943177a39bc0ef7f02cce889c8)
+
+- `Variant` を切り替えると、Outline や Mobile などへとシェーダを切り替えることができます。
+- `RenderType` を切り替えると、Opaque や Transparent などの描画モードを切り替えることができます。
+
 ## Main
 
 インスペクタ最上段に `メインテクスチャ` `マテリアルカラー` の設定項目があります。
