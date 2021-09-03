@@ -1,5 +1,7 @@
 Welcome to the Unlit_WF_ShaderSuite wiki!
 
+![Image from Gyazo](https://i.gyazo.com/85bdce5736536bf23e87cd1cada850dc.png)
+
 ## Overview
 UnlitWF_ShaderShuite は、Unity/VRChat での利用を想定した汎用シェーダパックです。
 unitypackage には各種シェーダと、素材として利用可能な画像ファイル、サンプルシーンが含まれています。
