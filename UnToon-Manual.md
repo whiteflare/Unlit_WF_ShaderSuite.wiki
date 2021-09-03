@@ -10,20 +10,20 @@
 インスペクタの最下部に `Editor language` の設定があります。『日本語』にすると設定項目名が日本語化されます。
 これはUnityEditorで共通の設定のため、どこかひとつのマテリアルで設定されると他マテリアルでも設定が引き継がれます。
 
-[![Image from Gyazo](https://i.gyazo.com/927ab4976e60cb6f7bbbae2dabbcf2c5.png)](https://gyazo.com/927ab4976e60cb6f7bbbae2dabbcf2c5)
+[![Image from Gyazo](https://i.gyazo.com/66dd07e85e0c3b36bd7ab46340d3b404.png)](https://gyazo.com/66dd07e85e0c3b36bd7ab46340d3b404)
 
 ## Main
 
-インスペクタ最上段に `Main Texture` `Color` の設定項目があります。
-Culling を操作できるバリアントでは `Cull Mode` も現れます。`Cull Mode` のないバリアントは Cull OFF で描画されます。
+インスペクタ最上段に `メインテクスチャ` `マテリアルカラー` の設定項目があります。
+Culling を操作できるバリアントでは `カリングモード` も現れます。`カリングモード` のないバリアントは常に Cull OFF で描画されます。
 
-[![Image from Gyazo](https://i.gyazo.com/e3de2214ae027d3da8aeb12f45add082.png)](https://gyazo.com/e3de2214ae027d3da8aeb12f45add082)
+[![Image from Gyazo](https://i.gyazo.com/69c51d00b658930bce70670f24559b1f.png)](https://gyazo.com/69c51d00b658930bce70670f24559b1f)
 
 ## Transparent Alpha
 
 透過についての設定です。
 
-[![Image from Gyazo](https://i.gyazo.com/c753ebb0253f1e5a8d75e8825b1fa77d.png)](https://gyazo.com/c753ebb0253f1e5a8d75e8825b1fa77d)
+[![Image from Gyazo](https://i.gyazo.com/953a88661ec76059d403720c8e6c518a.png)](https://gyazo.com/953a88661ec76059d403720c8e6c518a)
 
 - `アルファソース` では、透過に使用するAlpha値の参照先を指定できます。
   - MAIN_TEX_ALPHA は `Main Texture` および `Color` のAlpha値で透過します。
@@ -36,9 +36,11 @@ Culling を操作できるバリアントでは `Cull Mode` も現れます。`C
 
 ノーマルマップについての設定です。ノーマルマップを1枚使用可能な他、Detail Normal として Secondary も使用できます(Mobile版を除く)。
 
-[![Image from Gyazo](https://i.gyazo.com/7731b9c1f0edcd677571169d355f015e.png)](https://gyazo.com/7731b9c1f0edcd677571169d355f015e)
+[![Image from Gyazo](https://i.gyazo.com/31f0b8af72b4849c6d53e879d07dfcd6.png)](https://gyazo.com/31f0b8af72b4849c6d53e879d07dfcd6)
 
 - `影の濃さ` ではノーマルマップによる陰影の濃さを設定できます。0 は影が付きませんが、0 であっても凹凸の情報は Metallic, Matcap, ToonShade に伝達され描画されます。
+- `ミラーXY反転` ではUVが反転している箇所 (ミラーモディファイアを使用した箇所など) にて NormalMap を反転させるオプションです。
+
 - `2ndノーマルマップ` を使用する際は `2ndマップの混合タイプ` を選んでください。
   - OFF では2ndマップを合成しません
   - BLEND では1stノーマルと2ndノーマルを混合します
@@ -49,7 +51,7 @@ Culling を操作できるバリアントでは `Cull Mode` も現れます。`C
 
 金属表現についての設定です。Reflection と Specular の設定ができます。
 
-[![Image from Gyazo](https://i.gyazo.com/d372f6735144936f685880acc24ca7e3.png)](https://gyazo.com/d372f6735144936f685880acc24ca7e3)
+[![Image from Gyazo](https://i.gyazo.com/aaa36dc45e5431886ffc712adcb84b9c.png)](https://gyazo.com/aaa36dc45e5431886ffc712adcb84b9c)
 
 - `メタリック強度` は 0 が非金属、1 が金属となるパラメータです。Standard Shader での Metallic パラメータに相当します。
 - `滑らかさ` は 0 が荒い、1 が滑らかとなるパラメータです。Standard Shader での Smoothness パラメータに相当します。UnToon では Reflection 用と Specular 用にそれぞれの Smoothness を設定できます。
@@ -65,7 +67,7 @@ Culling を操作できるバリアントでは `Cull Mode` も現れます。`C
 
 Matcapについての設定です。UnToonでは MEDIAN_CAP, LIGHT_CAP, SHADOW_CAP の3種類の Matcap を扱うことができます。
 
-[![Image from Gyazo](https://i.gyazo.com/4d08a65a56d602a66849159ca7a38cdd.png)](https://gyazo.com/4d08a65a56d602a66849159ca7a38cdd)
+[![Image from Gyazo](https://i.gyazo.com/c51f16343b19940130730826b17d0406.png)](https://gyazo.com/c51f16343b19940130730826b17d0406)
 
 - `matcapタイプ` から Matcap の種類を選んでください。以下の3種類を使うことができます。
   - **MEDIAN_CAP** 灰色を基準とした、加算合成(減算合成も)を行う matcap
@@ -79,7 +81,7 @@ Matcapについての設定です。UnToonでは MEDIAN_CAP, LIGHT_CAP, SHADOW_C
 
 表面にラメ(Lamé, 金属粉)を追加します。
 
-[![Image from Gyazo](https://i.gyazo.com/3bfc35529b6eb4c49c9d5788dc29f8c6.png)](https://gyazo.com/3bfc35529b6eb4c49c9d5788dc29f8c6)
+[![Image from Gyazo](https://i.gyazo.com/ab05f8f415b335cfbf4220b9d1679680.png)](https://gyazo.com/ab05f8f415b335cfbf4220b9d1679680)
 
 - `ラメ色` ではラメの基本色を指定します。実際に描画されるラメの色は `ラメ色.RGB ± ランダム色パラメタ.RGB` で、さらにこれに強度を考慮した色が画面に描画されます。
 - `スケール` ではラメの大きさ、`密度` はラメの量を調整できます。
@@ -92,7 +94,7 @@ Matcapについての設定です。UnToonでは MEDIAN_CAP, LIGHT_CAP, SHADOW_C
 
 階調影についての設定です。
 
-[![Image from Gyazo](https://i.gyazo.com/4b4e92627636757c8eb836c401f98bc7.png)](https://gyazo.com/4b4e92627636757c8eb836c401f98bc7)
+[![Image from Gyazo](https://i.gyazo.com/9fe3b305a541d98386ae338c1a7a8cf0.png)](https://gyazo.com/9fe3b305a541d98386ae338c1a7a8cf0)
 
 - UnToon の ToonShade は、`ベース色` に指定された色が `1影色` および `2影色` となるように描画されます。
   - 数式で表すと `color.rgb *= 影色.rgb / ベース色.rgb` となっています。
@@ -106,18 +108,18 @@ Matcapについての設定です。UnToonでは MEDIAN_CAP, LIGHT_CAP, SHADOW_C
 
 リムライトの設定です。
 
-[![Image from Gyazo](https://i.gyazo.com/7ed6deafd325cd8352cbc48eca75d392.png)](https://gyazo.com/7ed6deafd325cd8352cbc48eca75d392)
+[![Image from Gyazo](https://i.gyazo.com/36164f282d9cd1cf81f96889d2eebbba.png)](https://gyazo.com/36164f282d9cd1cf81f96889d2eebbba)
 
 - `混合タイプ` を ADD(加算合成) と ALPHA(ブレンド) から選ぶことができます。
-- UnToon ではリムライトの強度を「上」「横」「下」それぞれで設定することが可能です。
+- 強度は `強度(マスター)` にて調整できます。方向によって変化させるときはさらに `強度(上)` `強度(横)` `強度(下)` で変化させることもできます。
 
 ## Decal Texture
 
 デカールテクスチャの設定です。Detail Albedo などの詳細マップを使用できます。
 
-[![Image from Gyazo](https://i.gyazo.com/ec2a38042b420ce8d429cf359e2eafa3.png)](https://gyazo.com/ec2a38042b420ce8d429cf359e2eafa3)
+[![Image from Gyazo](https://i.gyazo.com/30dc6d4ba8cebe0401051348e0ad2822.png)](https://gyazo.com/30dc6d4ba8cebe0401051348e0ad2822)
 
-- `Decal Texture` にテクスチャを設定してください。Tiling と Offset を MainTexture とは別に指定できます。
+- `デカールテクスチャ` にテクスチャを設定してください。Tiling と Offset を MainTexture とは別に指定できます。
 - `UVタイプ` にて Decal Texture の座標系を選ぶことができます。
     - UV1: MainTextureと同じUV座標系で描画します。
     - UV2: UV2の座標系で描画します。
@@ -136,21 +138,20 @@ Matcapについての設定です。UnToonでは MEDIAN_CAP, LIGHT_CAP, SHADOW_C
 
 エミッションと EmissiveScroll の設定です。
 
-[![Image from Gyazo](https://i.gyazo.com/4feb8e6eed71bbfe23fcf64b5afb1efc.png)](https://gyazo.com/4feb8e6eed71bbfe23fcf64b5afb1efc)
+[![Image from Gyazo](https://i.gyazo.com/2e17ca401f79c9ee8102ca1bb3026873.png)](https://gyazo.com/2e17ca401f79c9ee8102ca1bb3026873)
 
 - Emission Map および Emission Color を `Emission` に設定してください。
 - `混合タイプ` を ADD(加算合成) と ALPHA(ブレンド) から選ぶことができます。
 - EmissiveScroll の `波形` を数種類から選ぶことができます。
   - **CONSTANT** スクロールせず、常に最大出力で Emission を適用します。Standard Shader での Emission 設定の代替として使用できます。
   - **STANDARD**, **SAWTOOTH**. **SIN_WAVE** Emission 設定に応じて、光る部分をスクロールさせます。
-- `方向の種類` では、スクロールするときの座標系を WORLD_SPACE(ワールド空間) と LOCAL_SPACE(ローカル空間) から選ぶことができます。
-- `Bake Intensity` は、Emission 設定をライトベイクする際の強度調整パラメータです。値を大きくすると、より明るくベイクされます。
+- `方向の種類` では、スクロールするときの座標系を WORLD_SPACE(ワールド空間)、LOCAL_SPACE(ローカル空間)、UV1、UV2 から選ぶことができます。
 
 ## Outline
 
 アウトラインについての設定です。
 
-[![Image from Gyazo](https://i.gyazo.com/dd354b578f1dd15bba73f06bd0c76ffe.png)](https://gyazo.com/dd354b578f1dd15bba73f06bd0c76ffe)
+[![Image from Gyazo](https://i.gyazo.com/b8ccfcf44115db8323bf8f3190c8ce3e.png)](https://gyazo.com/b8ccfcf44115db8323bf8f3190c8ce3e)
 
 - アウトラインの描画方法を `線の種類` から選択できます。
   - **NORMAL** メッシュの法線方向に沿ってアウトラインを膨らませる、通常の描画方法です。
@@ -162,7 +163,7 @@ Matcapについての設定です。UnToonでは MEDIAN_CAP, LIGHT_CAP, SHADOW_C
 
 Occlusion Map と Lightmap の設定です。
 
-[![Image from Gyazo](https://i.gyazo.com/fb8ebb84a72443ab064526ab9339a39e.png)](https://gyazo.com/fb8ebb84a72443ab064526ab9339a39e)
+[![Image from Gyazo](https://i.gyazo.com/e604c972ebe14ee159cf1d4abed0ea41.png)](https://gyazo.com/e604c972ebe14ee159cf1d4abed0ea41)
 
 - `オクルージョンマップ` に Occlusion Map を設定してください。
 - Lightmap static を付与したメッシュであればライトマップを読み取ることができます。`ライトマップも使用する` にチェックを入れてください。
@@ -172,21 +173,21 @@ Occlusion Map と Lightmap の設定です。
 
 ライトに対する反応の設定です。
 
-[![Image from Gyazo](https://i.gyazo.com/40cc813ac930d4736b79735a5cfa9908.png)](https://gyazo.com/40cc813ac930d4736b79735a5cfa9908)
+[![Image from Gyazo](https://i.gyazo.com/bdd064472fa876aff2cac9d3fbafdc18.png)](https://gyazo.com/bdd064472fa876aff2cac9d3fbafdc18)
 
-- `暗さの最小値` は、ライトの明るさが 0 のときに明度に乗算される係数です。0 に指定すると明るさ 0 のときに真っ黒(明度が0)になります。1 に指定するとライトの明るさに依らずUnlitのように明るく描画されます。初期値 0.125 では暗くなりますが、明るさ 0 でもテクスチャの模様は判別可能です。
-- `明るさの最大値` は、明度1.0倍となるライトの明るさを設定します。低い値を指定すると、多少暗くても指定された値以下にならないとライトの明るさに反応しないようになります。
-- `ライト色の混合強度` はライト色彩に対する追従度です。0 ではライトの色彩に反応しません。値を大きくするほどライト色彩に影響するマテリアルになります。初期値 0.8 では「ライト色彩の影響は受けるが、Standard Shader と比較すると色付きが穏やか」に調整されています。
+- `Unlit Intensity (最小明度)` は、ライトの明るさが 0 のときに明度に乗算される係数です。0 に指定すると明るさ 0 のときに真っ黒(明度が0)になります。1 に指定するとライトの明るさに依らずUnlitのように明るく描画されます。初期値 0.125 では暗くなりますが、明るさ 0 でもテクスチャの模様は判別可能です。
+- `Saturate Intensity (飽和明度)` は、明度1.0倍となるライトの明るさを設定します。低い値を指定すると、多少暗くても指定された値以下にならないとライトの明るさに反応しないようになります。
+- `Chroma Reaction (彩度)` はライト色彩に対する追従度です。0 ではライトの色彩に反応しません。値を大きくするほどライト色彩に影響するマテリアルになります。初期値 0.8 では「ライト色彩の影響は受けるが、Standard Shader と比較すると色付きが穏やか」に調整されています。
 - `他の物体に影を落とす` は、SkinnedMeshRenderer の `Cast Shadows` と同様の設定項目です。チェックを外すと影を落としません。
 
-UnToonのライト応答特性は、次のようにクランプ付き１次関数となっています。`暗さの最小値` と `明るさの最大値` は以下のようになります。
+UnToonのライト応答特性は、次のようにクランプ付き１次関数となっています。`Unlit Intensity` と `Saturate Intensity` は以下のようになります。
 [![Image from Gyazo](https://i.gyazo.com/39af79900c66edcc5ea482a1311da73d.png)](https://gyazo.com/39af79900c66edcc5ea482a1311da73d)
 
 ## Lit Advance
 
 ライティングに関する追加の設定です。通常は変更する必要はありません。
 
-[![Image from Gyazo](https://i.gyazo.com/90a7c3dc03b9c18dc33ffc99c857d201.png)](https://gyazo.com/90a7c3dc03b9c18dc33ffc99c857d201)
+[![Image from Gyazo](https://i.gyazo.com/186b72d1a689fb3b9caccc52ff47c86f.png)](https://gyazo.com/186b72d1a689fb3b9caccc52ff47c86f)
 
 - `太陽光のモード` では、マテリアルが基準とする Realtime Light を選ぶことができます。
   - **AUTO** ワールドに配置されたライトを元に自動で Realtime Light を選択します。
