@@ -19,7 +19,7 @@ WF_Water では、複数のシェーダとマテリアルの組み合わせで�
 [![Image from Gyazo](https://i.gyazo.com/b6a173c43c23616d640d287f0c8d0f85.png)](https://gyazo.com/b6a173c43c23616d640d287f0c8d0f85)
 
 - 水面の描画
-  - WF_Water_Surface (Opaque, Transparent, TransparentRefracted)
+  - WF_Water_Surface (Opaque, Transparent, Transparent_Refracted)
 - コースティクスの描画
   - WF_Water_Caustics (Addition)
 - 深度の描画
@@ -42,7 +42,7 @@ WF_Water_Surface シェーダには RenderType の異なる3種類が存在し�
   - 不透明シェーダのため、RenderQueue に関係する描画不良を起こさないメリットがあります。
 - WF_Water_Surface_Transparent
   - 半透明シェーダです。水面下の描写(コースティクス・深度・その他の水面下のジオメトリ)を透過して確認することができます。屈折のみ利用できません。
-- WF_Water_Surface_TransparentRefracted
+- WF_Water_Surface_Transparent_Refracted
   - 上記の Transparent に『屈折』機能を追加したものです。品質は最高ですが、他のシェーダと比較すると高負荷です。
   - Quest環境では動作しないため、他シェーダに差し替える必要があります。(自動で差し替えるサポート機能を用意しました。後述)
 
@@ -197,6 +197,7 @@ WF_Water_Surface と同様、WF_Water_Caustics でもライトマップを読み
 [![Image from Gyazo](https://i.gyazo.com/0152e9bae57ceb17de2dc6124e679e66.png)](https://gyazo.com/0152e9bae57ceb17de2dc6124e679e66)
 
 フォグの色を指定できます。水中での距離が長ければ長いほどフォグが強く掛かり、最終的に `フォグの色` で指定した色に集束します。
+
 `水の透明度` の単位はメートルです。10と指定した場合、10メートル先はフォグが最大になるため水底を判別できなくなります。
 
 ## ライトベイクする際のポイント
@@ -206,8 +207,58 @@ Water_Surface および Water_Caustics はライトマップを読み取るこ�
 - 水面orコースティクスマテリアルの DoubleSidedGlobalIllumination にチェックする
 
 画像で示すと次の状態になります。
+
 [![Image from Gyazo](https://i.gyazo.com/9b414aa7d9baaaea3905634deae4a6d6.png)](https://gyazo.com/9b414aa7d9baaaea3905634deae4a6d6)
+
 [![Image from Gyazo](https://i.gyazo.com/f68296362b547e7d7e042973441c1cce.png)](https://gyazo.com/f68296362b547e7d7e042973441c1cce)
 
 なお、DoubleSidedGloballIllumination がチェックされていない場合、次のような情報が表示されます。ここで `Fix Now` を押しても修正することが可能です。
+
 [![Image from Gyazo](https://i.gyazo.com/f4fce259ecc7aa9cc8cb326e308ca4f0.png)](https://gyazo.com/f4fce259ecc7aa9cc8cb326e308ca4f0)
+
+## RenderQueue 設計について
+
+各シェーダおよびマテリアルの RenderQueue は、初期値として次のようになっています。
+
+- 2000: (ワールドやアバターの不透明メッシュ)
+- 2500: (スカイボックス)
+- 2920: WF_Water_Caustics
+- 2930: WF_Water_DepthFog
+- 2950: WF_Water_Surface_Transparent および WF_Water_Surface_Transparent_Refracted
+- 3000: (ワールドやアバターの半透明メッシュ)
+
+このため次のように描画されます。
+
+- メリット
+  - 水底メッシュ(ワールドの不透明メッシュ) の後に Caustics と DepthFog が描画される。
+  - Caustics の後に DepthFog が描画される。Caustics は DepthFog で隠すことができる。
+  - Caustics と DepthFog の後に Water_Surface が描画される。
+  - アバターの半透明メッシュは Water_Surface の後に描画される。そのため Water_Surface はアバターの半透明メッシュを隠さない。
+- デメリット
+  - 水中にある半透明メッシュが Water_Surface よりも強くなってしまう。水中メッシュの上に水面を被せられない。
+  - 半透明メッシュが屈折により揺れない。一方で水上の不透明メッシュは屈折で揺れるため、半透明メッシュの服を着たアバターは肌色が揺れて見えてしまう。
+
+デメリットの解消のため、次のことを試してみてください。
+
+- ワールドの半透明メッシュを水中に設置する場合 Water_Surface よりも小さい2950未満を RenderQueue に指定する。
+- アバターが水中に進入しないように、コライダーでふさいでしまう。
+- もしアバターが水中に進入するのであれば、Water_Surface の RenderQueue を 3100 程度に変更する。
+  - この対処は、アバターの半透明メッシュでZWrite=OFFとなっているものより Water_Surface が強くなってしまうため、それらが期待通り描画されない場合があります。
+
+あるいは Water_Surface_Opaque を利用することもできます。水面下の表現ができなくなる代わりに、RenderQueue まわりの煩わしい考慮が不要になります。
+
+## Quest 対応について
+
+Water_Surface_Transparent_Refracted で利用可能な『屈折』機能は Quest で動作しません。屈折を除いた Water_Surface_Transparent に差し替える必要があります。
+差し替えはツールから一括で行うことが可能で、マテリアルを選択して `UnlitWF Material Tools` → `シェーダ切り替え` → `モバイル向けシェーダに変換する` で変更できます。
+
+[![Image from Gyazo](https://i.gyazo.com/a44cf53f6a54be9a2e1fc9412a40a448.png)](https://gyazo.com/a44cf53f6a54be9a2e1fc9412a40a448)
+
+なお、こちらの機能はフォルダ単位で選択して「モバイル向けシェーダに変換する」を行っても問題ないように作られています。
+
+- UnlitWF のシェーダのうち Quest でも動作するマテリアルは、何も変換しません。
+- UnlitWF のシェーダのうち Quest で動作しないマテリアルは、Quest で動作するシェーダに差し替えられるか、または無効化されます。
+- UnlitWF のシェーダではないマテリアルは、何も変換しません。
+
+どうぞご活用ください。
+
