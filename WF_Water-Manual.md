@@ -12,6 +12,12 @@ UnlitWF/Water は、水面を描画するシェーダと付属の特殊効果を
 
 [![Image from Gyazo](https://i.gyazo.com/9b8629254c1706b63c26fd208866afc1.png)](https://gyazo.com/9b8629254c1706b63c26fd208866afc1)
 
+## UnlitWF/Water の特徴
+
+- 軽量
+- CameraDepthTexture は使用しません。シーン側ライティング設定に関わらず動作します。
+- ライトマップ経由でベイクされた影を受け取ることができます。
+
 ## シェーダの全体構成について
 
 WF_Water では、複数のシェーダとマテリアルの組み合わせで、水を描画します。
@@ -55,6 +61,8 @@ WF_Water_Surface シェーダには RenderType の異なる3種類が存在し�
 基本色と透過度の設定を行います。
 
 [![Image from Gyazo](https://i.gyazo.com/606c9b3a300e843dd612ba87f462c0e9.png)](https://gyazo.com/606c9b3a300e843dd612ba87f462c0e9)
+
+水面の色は2色まで指定することができます。波面ハイトマップから計算した波高に基づき、2色をブレンドして描画します。
 
 ### Surface - 波面の生成
 
