@@ -198,3 +198,16 @@ WF_Water_Surface と同様、WF_Water_Caustics でもライトマップを読み
 
 フォグの色を指定できます。水中での距離が長ければ長いほどフォグが強く掛かり、最終的に `フォグの色` で指定した色に集束します。
 `水の透明度` の単位はメートルです。10と指定した場合、10メートル先はフォグが最大になるため水底を判別できなくなります。
+
+## ライトベイクする際のポイント
+
+Water_Surface および Water_Caustics はライトマップを読み取ることができます。水面メッシュおよびコースティクスメッシュをライトベイクする際には、次の点を注意してください。
+- メッシュの Cast Shadows は Off にする (水面もコースティクスも影を落とさないので)
+- 水面orコースティクスマテリアルの DoubleSidedGlobalIllumination にチェックする
+
+画像で示すと次の状態になります。
+[![Image from Gyazo](https://i.gyazo.com/9b414aa7d9baaaea3905634deae4a6d6.png)](https://gyazo.com/9b414aa7d9baaaea3905634deae4a6d6)
+[![Image from Gyazo](https://i.gyazo.com/f68296362b547e7d7e042973441c1cce.png)](https://gyazo.com/f68296362b547e7d7e042973441c1cce)
+
+なお、DoubleSidedGloballIllumination がチェックされていない場合、次のような情報が表示されます。ここで `Fix Now` を押しても修正することが可能です。
+[![Image from Gyazo](https://i.gyazo.com/f4fce259ecc7aa9cc8cb326e308ca4f0.png)](https://gyazo.com/f4fce259ecc7aa9cc8cb326e308ca4f0)
