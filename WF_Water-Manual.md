@@ -1,4 +1,4 @@
-# WF_Water マニュアル
+# UnlitWF/Water Manual
 
 UnlitWF/Water は、水面を描画するシェーダと付属の特殊効果を描画するシェーダで構成される、水シェーダのアセットです。
 このページでは WF_Water の設定方法について説明します。
