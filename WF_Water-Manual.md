@@ -31,6 +31,23 @@ WF_Water_Surface シェーダが水面を描画します。
 
 [![Image from Gyazo](https://i.gyazo.com/be0ad110773b66b2d9850ed660c743f5.png)](https://gyazo.com/be0ad110773b66b2d9850ed660c743f5)
 
+### シェーダの選び方
+
+WF_Water_Surface シェーダには RenderType の異なる3種類が存在します。
+
+[![Image from Gyazo](https://i.gyazo.com/796b57b569eb946d8b22d9fa9d243667.png)](https://gyazo.com/796b57b569eb946d8b22d9fa9d243667)
+
+- WF_Water_Surface_Opaque
+  - 不透明シェーダです。水面下の描写(屈折・コースティクス・深度・その他の水面下のジオメトリ)が不要なときに使用してください。
+  - 不透明シェーダのため、RenderQueue に関係する描画不良を起こさないメリットがあります。
+- WF_Water_Surface_Transparent
+  - 半透明シェーダです。水面下の描写(コースティクス・深度・その他の水面下のジオメトリ)を透過して確認することができます。屈折のみ利用できません。
+- WF_Water_Surface_TransparentRefracted
+  - 上記の Transparent に『屈折』機能を追加したものです。品質は最高ですが、他のシェーダと比較すると高負荷です。
+  - Quest環境では動作しないため、他シェーダに差し替える必要があります。(自動で差し替えるサポート機能を用意しました。後述)
+
+***
+
 以下、サンプルとして同梱している `mat_Day_Pool (TransparentRefracted)` を例に設定項目を解説していきます。
 
 ### Surface - 基本設定と透過
@@ -109,3 +126,77 @@ UV 展開したメッシュであれば UV1 や UV2 のほうが適切になる�
 
 設定方法は [UnToon Manual -> Lit Advance](https://github.com/whiteflare/Unlit_WF_ShaderSuite/wiki/UnToon-Manual#lit-advance) と同様です。
 初期値は AUTO なので、通常は変更せずとも大丈夫のはずです。カスタマイズする際に変更してください。
+
+## コースティクスの描画
+
+WF_Water_Caustics を用いると水底にコースティクスを描画することができます。
+
+[![Image from Gyazo](https://i.gyazo.com/2215f9108693ecc1d138ae93281364b5.png)](https://gyazo.com/2215f9108693ecc1d138ae93281364b5)
+
+### メッシュの用意
+
+WF_Water_Caustics はコースティクスのみ描画するシェーダなので、水底のメッシュは別に必要です。
+水底メッシュと同じ形状のメッシュを別に用意し、そこに WF_Water_Caustics を割り当ててコースティクスを描画します。
+
+簡単に行う場合、水底メッシュを Unity 上で複製してコースティクス用メッシュとしても大丈夫です。設定から水上部分にコースティクスを描画しないようにできるため、水上に出ている部分のある水底メッシュであってもそのまま複製して利用できます。
+
+![image](https://user-images.githubusercontent.com/44968974/206887820-7f3f42cf-e1d0-4536-9a0c-631e9cde85d6.png)
+
+***
+
+以下、サンプルとして同梱している `mat_DayFX_Caustics` を例に設定項目を解説していきます。
+
+### Caustics - 基本設定
+
+コースティクスの色を指定できます。
+
+[![Image from Gyazo](https://i.gyazo.com/cccf5d7d40e351f0d35ae8984a6a7d93.png)](https://gyazo.com/cccf5d7d40e351f0d35ae8984a6a7d93)
+
+### Caustics - 水
+
+水面高と、水上でコースティクスを非表示にするかどうかを設定できます。
+
+[![Image from Gyazo](https://i.gyazo.com/56d2573a71a1109dc5fa1c7f583ffb7f.png)](https://gyazo.com/56d2573a71a1109dc5fa1c7f583ffb7f)
+
+`水面高` はワールド座標上での水面のY座標を指定してください。初期値は 0 です。
+コースティクスが表示されない場合、水面高が正しく設定されているか確認してください。
+
+### Caustics - 波面の生成
+
+WF_Water_Surface と同様の設定項目が WF_Water_Caustics にもあります。ただしこちらはノーマルマップ＆ハイトマップではなく、コースティクステクスチャを指定します。
+
+[![Image from Gyazo](https://i.gyazo.com/25a2b8c6baaf233361624e9ab99c4396.png)](https://gyazo.com/25a2b8c6baaf233361624e9ab99c4396)
+
+コースティクステクスチャは単純なUVスクロールを行います。必要に応じてパターンを差し替えてみてください。
+
+### Caustics - AOマップとライトマップ
+
+WF_Water_Surface と同様、WF_Water_Caustics でもライトマップを読み取ることができます。
+影の部分はコースティクスが弱めに描画されます。
+
+[![Image from Gyazo](https://i.gyazo.com/9a59d28245ad72dbbe2093246d2d79b9.png)](https://gyazo.com/9a59d28245ad72dbbe2093246d2d79b9)
+
+`コントラスト` の初期値は 1.0 ですが、水面に使う場合は 0.4～0.8 くらいとするのが良いと思います。影が弱めに描画されます。
+
+## 深度の描画
+
+水の透明度・不透明度を『深度 (DepthFog)』として描画することができます。
+水深が深くなるにつれて水底が見えにくくなるといった効果を追加することができます。
+
+[![Image from Gyazo](https://i.gyazo.com/dd461a70d3502179dcd57ae82bc24c9a.png)](https://gyazo.com/dd461a70d3502179dcd57ae82bc24c9a)
+
+マテリアルの設定先は、コースティクスと同じく水底メッシュ(を複製したもの)です。
+コースティクスと併用したい場合は、『水底メッシュ』『コースティクスメッシュ』『深度メッシュ』の3つを用意してください。
+
+[![Image from Gyazo](https://i.gyazo.com/0ebce8dd5dd1227f4090047e39afc3a8.png)](https://gyazo.com/0ebce8dd5dd1227f4090047e39afc3a8)
+
+***
+
+以下、サンプルとして同梱している `mat_DayFX_DepthFog` を例に設定項目を解説していきます。
+
+### DepthFog - 基本設定と水
+
+[![Image from Gyazo](https://i.gyazo.com/0152e9bae57ceb17de2dc6124e679e66.png)](https://gyazo.com/0152e9bae57ceb17de2dc6124e679e66)
+
+フォグの色を指定できます。水中での距離が長ければ長いほどフォグが強く掛かり、最終的に `フォグの色` で指定した色に集束します。
+`水の透明度` の単位はメートルです。10と指定した場合、10メートル先はフォグが最大になるため水底を判別できなくなります。
