@@ -31,7 +31,7 @@ WF_Water_Surface シェーダが水面を描画します。
 
 [![Image from Gyazo](https://i.gyazo.com/be0ad110773b66b2d9850ed660c743f5.png)](https://gyazo.com/be0ad110773b66b2d9850ed660c743f5)
 
-### シェーダの選び方
+### RenderTypeの選び方
 
 WF_Water_Surface シェーダには RenderType の異なる3種類が存在します。
 
