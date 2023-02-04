@@ -7,10 +7,10 @@ UnlitWF/Water は、水面を描画するシェーダと付属の特殊効果を
 
 ## サンプルマテリアル
 
-設定済みマテリアルが Example の unitypackage 内 `Unlit_WF_ShaderSuite/Examples/Water/WaterMaterials` に収録されています。
+設定済みマテリアルが Example の unitypackage 内 `Unlit_WF_ShaderSuite/Examples/Water/Presets/Materials` に収録されています。
 複製してご利用ください。
 
-[![Image from Gyazo](https://i.gyazo.com/9b8629254c1706b63c26fd208866afc1.png)](https://gyazo.com/9b8629254c1706b63c26fd208866afc1)
+[![Image from Gyazo](https://i.gyazo.com/9a9eacb32acc44c2f51c3f7aa2d973b3.png)](https://gyazo.com/9a9eacb32acc44c2f51c3f7aa2d973b3)
 
 ## UnlitWF/Water の特徴
 
@@ -208,6 +208,41 @@ WF_Water_Surface と同様、WF_Water_Caustics でもライトマップを読み
 フォグの色を指定できます。水中での距離が長ければ長いほどフォグが強く掛かり、最終的に `フォグの色` で指定した色に集束します。
 
 `水の透明度` の単位はメートルです。10と指定した場合、10メートル先はフォグが最大になるため水底を判別できなくなります。
+
+## 光源からの反射の描画
+
+水面への光源の映り込みを『Sun Reflection』『Lamp Reflection』機能で描画することができます。
+
+[![Image from Gyazo](https://i.gyazo.com/0474d00b796630d0bb2c4e584fe9eea8.png)](https://gyazo.com/0474d00b796630d0bb2c4e584fe9eea8)
+[![Image from Gyazo](https://i.gyazo.com/bbe209df19bda10270dcdf80816a5654.png)](https://gyazo.com/bbe209df19bda10270dcdf80816a5654)
+
+マテリアルの設定先は水面メッシュ(を複製したもの)です。
+
+***
+
+以下、サンプルとして同梱している `mat_NightFX_SunReflection` `mat_NightFX_LampReflection` を例に設定項目を解説していきます。
+
+### Sun Reflection
+
+[![Image from Gyazo](https://i.gyazo.com/b425fad4dce9c116902df9c35bf024c9.png)](https://gyazo.com/b425fad4dce9c116902df9c35bf024c9)
+
+太陽光からの反射を描画します。太陽の方向は `太陽の方角` `太陽の高度` から設定してください。
+`Cookie` に設定したテクスチャで映り込みを行います。
+反射の色は `Reflection Color` で設定してください。
+
+### Lamp Reflection
+
+[![Image from Gyazo](https://i.gyazo.com/7405a8f1743f4da864893e86cbb6a085.png)](https://gyazo.com/7405a8f1743f4da864893e86cbb6a085)
+
+点光源からの反射を描画します。光源の位置は `位置` から設定してください。メッシュの設定したオブジェクトを起点としたローカル座標系で位置を指定します。
+`Cookie` に設定したテクスチャで映り込みを行います。
+反射の色は `Reflection Color` で設定してください。
+
+LampReflection は Batching(Dynamic|Static) を無視しますが、GPU Instancing により多数のオブジェクトを一度に描画することができます。
+マテリアル設定の `Enable GPU Instancing` がチェックされている場合、同一マテリアルのオブジェクトがひとつの SetPassCall にまとめられ、負荷を軽減することができます。
+
+[![Image from Gyazo](https://i.gyazo.com/c8f42628dcc3e7f9715f0bc074c8fe65.png)](https://gyazo.com/c8f42628dcc3e7f9715f0bc074c8fe65)
+
 
 ## ライトベイクする際のポイント
 
