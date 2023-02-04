@@ -270,6 +270,8 @@ Water_Surface および Water_Caustics はライトマップを読み取るこ�
 - 2930: WF_Water_DepthFog
 - 2950: WF_Water_Surface_Transparent および WF_Water_Surface_Transparent_Refracted
 - 3000: (ワールドやアバターの半透明メッシュ)
+- 3051: WF_Water_Sun
+- 3052: WF_Water_Lamp
 
 このため次のように描画されます。
 
