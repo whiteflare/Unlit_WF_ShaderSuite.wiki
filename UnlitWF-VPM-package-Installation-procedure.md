@@ -5,9 +5,9 @@ UnlitWFをVPMリポジトリ経由でプロジェクトにインポートする�
 2. UnlitWF Shader をプロジェクトに追加する
 
 ## アバター製作者様へのご案内
-
 UnlitWFのインポート手順を他者に伝える場合、このページのURLをご案内いただけると便利です。
 
+# step by step
 
 ## 1. リポジトリをVCCに追加する
 
@@ -36,3 +36,4 @@ VCCにて追加先のプロジェクトの `Manage Project` に進みます。
 このとき `UnlitWF TexturePack` も同時に追加されます。UnlitWF Shader の Installed Version が `Not Installed` から具体的なバージョン番号に変化すれば導入完了です。
 
 ![image](https://user-images.githubusercontent.com/44968974/236155113-46fa0c81-b67d-4191-b8e6-e4cbac9bb886.png)
+
