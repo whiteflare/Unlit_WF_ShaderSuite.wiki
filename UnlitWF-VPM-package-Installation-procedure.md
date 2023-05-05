@@ -45,8 +45,8 @@ UnlitWF Shader の Installed Version が `Not Installed` から具体的なバ�
 
 ### Q. UnlitWFを使用しているアバターのunitypackageを、UnlitWFをインポートするより先に導入してしまいました。復旧するにはどうすれば良いですか？
 
-A. アバターunitypackageを入れたあとに、改めてこのページで説明している手順で UnlitWF Shader のインポートを行ってください。
-UnlitWF Shader インポート前はアバターマテリアルが InternalErrorShader になっていると思いますが、UnlitWF Shader をインポートすることでマテリアルが復活します。
+A. マテリアルとシェーダが連動していない場合、紫色(マゼンタ色)で表示されます。UnlitWFをまだインポートしていない場合は、このページの手順にてインポートすることにより、多くの場合は復旧します。  
+UnlitWFをインポートしてもまだ紫色(マゼンタ色)から復旧しない場合、改めてアバターunitypackageをインポートすることで復旧させることができます。
 
 ### Q. 追加しようとしているプロジェクトには、すでにunitypackage版のUnlitWFが入っています。その状態からVPMパッケージ版UnlitWFをインポートすることはできますか？
 
