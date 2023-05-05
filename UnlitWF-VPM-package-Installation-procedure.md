@@ -43,22 +43,14 @@ UnlitWF Shader の Installed Version が `Not Installed` から具体的なバ�
 
 ## インポートについてのFAQ
 
-### Q. Add Repository のウィンドウ下部にある WARNING の意味は何ですか？
-
-![image](https://user-images.githubusercontent.com/44968974/236380912-6b278bc6-dafc-44fd-b89c-dbd5e0f0bb60.png)
-
-A. CommunityRepository は(VRChatの監修を受けていない)サードパーティによって運営されており、ダウンロードと同時にマルウェアが混入するリスクさえも考えられることをユーザに説明しています。  
-これは jp.whiteflare.vpm リポジトリに限った話ではなく、仕組み上は CommunityRepository 全般で同じ状況となっています。  
-リスクを回避するためには、出所不明のVPMリポジトリを無闇に登録することは避けましょう。
-
 ### Q. UnlitWFを使用しているアバターのunitypackageを、UnlitWFをインポートするより先に導入してしまいました。復旧するにはどうすれば良いですか？
 
-A. アバターunitypackageを入れたあとに、改めてこのページで説明している手順で UnlitWF Shader のインポートを行ってください。  
+A. アバターunitypackageを入れたあとに、改めてこのページで説明している手順で UnlitWF Shader のインポートを行ってください。
 UnlitWF Shader インポート前はアバターマテリアルが InternalErrorShader になっていると思いますが、UnlitWF Shader をインポートすることでマテリアルが復活します。
 
 ### Q. 追加しようとしているプロジェクトには、すでにunitypackage版のUnlitWFが入っています。その状態からVPMパッケージ版UnlitWFをインポートすることはできますか？
 
-A. できます。VPMパッケージ版UnlitWFをインポートすると同時に、unitypackage版のアセット資材が削除されます。  
+A. できます。VPMパッケージ版UnlitWFをインポートすると同時に、unitypackage版のアセット資材が削除されます。
 `Unlit_WF_ShaderSuite` フォルダを移動している場合などにはアセット資材が削除されないことがあります。その場合はVPMパッケージ版を追加したあとに手動で削除してください。
 
 ### Q. UnlitWFをインポートしたところ、以下のダイアログが表示されました。何を選べばよいですか？
@@ -75,10 +67,29 @@ A. 基本的に `実行する` を選んでいただいて構いません。プ�
 
 ### Q. unitypackage版UnlitWFとVPM版UnlitWFに互換性はありますか？ unitypackage版UnlitWFを利用したマテリアルをVPM版UnlitWFの環境で動作させた場合、問題はありますか？
 
-A. unitypackage版とVPM版には互換性があります。相互運用においても問題は発生しません。  
+A. unitypackage版とVPM版には互換性があります。相互運用においても問題は発生しません。
 どちらのパッケージでマテリアルを作成しても差は発生しないため、一方の環境で作成したマテリアルを他方で使用しても問題ありません。  
 
 ### Q. VPM版UnlitWFの提供開始に伴い、unitypackage版UnlitWFの提供は終了されますか？
 
-A. しばらくは両方の配布形態を維持する予定です。2023年中のバージョンアップでは今まで通りunitypackage版の提供も予定しております。  
+A. しばらくは両方の配布形態を維持する予定です。2023年中のバージョンアップでは今まで通りunitypackage版の提供も予定しております。
 2024年以降については未定です。
+
+## その他のFAQ
+
+### Q. Add Repository のウィンドウ下部にある WARNING の意味は何ですか？
+
+![image](https://user-images.githubusercontent.com/44968974/236380912-6b278bc6-dafc-44fd-b89c-dbd5e0f0bb60.png)
+
+A. CommunityRepository は(VRChatの監修を受けていない)サードパーティによって運営されており、ダウンロードと同時にマルウェアが混入するリスクさえも考えられることをユーザに説明しています。
+これは jp.whiteflare.vpm リポジトリに限った話ではなく、仕組み上は CommunityRepository 全般で同じ状況となっています。
+リスクを回避するためには、出所不明のVPMリポジトリを無闇に登録することは避けましょう。
+
+### Q. VPM版パッケージを入れ直したいです。unitypackage版を上書きインポートすることはできますか？
+
+A. VPM版パッケージを利用しているプロジェクトに、UnlitWFのunitypackageを入れることはできません。
+入れようとした場合、次のダイアログが表示され、インポートがキャンセルされます。
+
+![image](https://user-images.githubusercontent.com/44968974/236382694-a67c9179-bdac-42a6-a067-133a9e252e38.png)
+
+VPM版パッケージを入れ直す場合は、VCC等から操作を行ってください。
