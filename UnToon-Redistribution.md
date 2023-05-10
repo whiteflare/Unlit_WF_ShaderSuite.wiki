@@ -7,10 +7,10 @@
 UnlitWF を利用したマテリアルを作成しそれを配布した場合、インポート先の Unity プロジェクトにも UnlitWF を導入する必要があります。
 プロジェクトに UnlitWF を導入する方法は、次の3種類です。
 
-1. 配布先にて UnlitWF のアセットを取得してもらい、プロジェクトに導入してもらう。
-    1. VPMリポジトリ経由で UnlitWF をインポートしてもらう 【[手順](https://github.com/whiteflare/Unlit_WF_ShaderSuite/wiki/UnlitWF-VPM-package-Installation-procedure)】
-    2. UnlitWF の unitypackage をダウンロードしインポートしてもらう 【[ダウンロード](https://github.com/whiteflare/Unlit_WF_ShaderSuite/releases)】
-2. UnlitWF の unitypackage を配布先に渡し、プロジェクトに導入してもらう。【再配布】
+- 方法1: 配布先にて UnlitWF のアセットを取得してもらい、プロジェクトに導入してもらう。
+    - 方法1-1: VPMリポジトリ経由で UnlitWF をインポートしてもらう 【[手順](https://github.com/whiteflare/Unlit_WF_ShaderSuite/wiki/UnlitWF-VPM-package-Installation-procedure)】
+    - 方法1-2: UnlitWF の unitypackage をダウンロードしインポートしてもらう 【[ダウンロード](https://github.com/whiteflare/Unlit_WF_ShaderSuite/releases)】
+- 方法2: UnlitWF の unitypackage を配布先に渡し、プロジェクトに導入してもらう。【再配布】
 
 ## VPMリポジトリ経由で UnlitWF シェーダを導入する
 
