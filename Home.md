@@ -11,8 +11,16 @@ unitypackage には各種シェーダと、素材として利用可能な画像�
 - UnlitWF/Grass ... Grass Shader
 - UnlitWF/Water ... Water Shader
 
+## Example
+
+WebGL で動作させたサンプルが https://whiteflare.github.io/Unlit_WF_ShaderSuite/ にあります。
+
 ## Download
-https://github.com/whiteflare/Unlit_WF_ShaderSuite/releases
+
+- unitypackage
+    - https://github.com/whiteflare/Unlit_WF_ShaderSuite/releases
+- VPM経由でインポートする場合
+    - https://github.com/whiteflare/Unlit_WF_ShaderSuite/wiki/UnlitWF-VPM-package-Installation-procedure
 
 ## Selling Points
 - 各機能をOFFにすると見た目がUnlitに非常に近くなります。Unlitからスタートして各種描画機能を追加してください。
