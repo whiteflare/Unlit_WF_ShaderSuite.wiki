@@ -16,19 +16,20 @@
 
 インスペクタ最上段に、現在使用しているシェーダの説明が表示されます。
 
-[![Image from Gyazo](https://i.gyazo.com/2f4c69943177a39bc0ef7f02cce889c8.png)](https://gyazo.com/2f4c69943177a39bc0ef7f02cce889c8)
+![image](https://github.com/whiteflare/Unlit_WF_ShaderSuite/assets/44968974/d25d6f0f-56db-49dc-9e43-d61b6333c150)
 
-- `Variant` を切り替えると、Outline や Mobile などへとシェーダを切り替えることができます。
-- `RenderType` を切り替えると、Opaque や Transparent などの描画モードを切り替えることができます。
+- `Family` からシェーダの系列を切り替えることができます。`UnToon`, `FakeFur`, `Gem`, `Grass`, `Water` などに切り替えることができます。
+- `Variant` からシェーダのタイプを切り替えることができます。Outline や Mobile などに切り替えることができます。
+- `RenderType` から描画モードを切り替えることができます。Opaque や Transparent などに切り替えることができます。
 
-## Main
+## Base 基本設定
 
 インスペクタ最上段に `メインテクスチャ` `マテリアルカラー` の設定項目があります。
 Culling を操作できるバリアントでは `カリングモード` も現れます。`カリングモード` のないバリアントは常に Cull OFF で描画されます。
 
 [![Image from Gyazo](https://i.gyazo.com/69c51d00b658930bce70670f24559b1f.png)](https://gyazo.com/69c51d00b658930bce70670f24559b1f)
 
-## Transparent Alpha
+## Transparent Alpha 透過
 
 透過についての設定です。
 
@@ -40,23 +41,28 @@ Culling を操作できるバリアントでは `カリングモード` も現�
   - MASK_TEX_ALPHA は `アルファマスク` のAチャネルを参照します。
 - `アルファ強度` は、透過具合の調整用です。0で透明、値が大きくなるほど不透明に近くなります。
 - `フレネル強度` は、浅い角度で面をみたときの透過具合を調整します。0では調整なし、値が大きくなるほど浅い角度で不透明に近くなります。
+- `ZWrite` は、描画時の深度バッファへの書き込みを制御します。`OFF` では書き込みなし、`ON` では書き込みありです。<br>半透明を2パスで描画するシェーダでは `TwoSided` の選択肢も現れます。この場合 `ON` は表面のみ書き込みあり、`TwoSided` は表面・裏面ともに書き込みありです。
 
-## Normal Map
+## Normal Map ノーマルマップ
 
-ノーマルマップについての設定です。ノーマルマップを1枚使用可能な他、Detail Normal として Secondary も使用できます(Mobile版を除く)。
+ノーマルマップについての設定です。ここではメッシュ全体の凹凸を制御します。
 
-[![Image from Gyazo](https://i.gyazo.com/31f0b8af72b4849c6d53e879d07dfcd6.png)](https://gyazo.com/31f0b8af72b4849c6d53e879d07dfcd6)
+![image](https://github.com/whiteflare/Unlit_WF_ShaderSuite/assets/44968974/a869f4d2-7527-4058-982e-0aa74c82f8dd)
 
-- `影の濃さ` ではノーマルマップによる陰影の濃さを設定できます。0 は影が付きませんが、0 であっても凹凸の情報は Metallic, Matcap, ToonShade に伝達され描画されます。
+- `影の濃さ` ではノーマルマップによる陰影の濃さを設定できます。0 は影が付きませんが、0 であっても凹凸の情報は Metallic, Matcap, ToonShade 等に伝達され描画されます。
 - `ミラーXY反転` ではUVが反転している箇所 (ミラーモディファイアを使用した箇所など) にて NormalMap を反転させるオプションです。
 
-- `2ndノーマルマップ` を使用する際は `2ndマップの混合タイプ` を選んでください。
-  - OFF では2ndマップを合成しません
-  - BLEND では1stノーマルと2ndノーマルを混合します
-  - SWITCH では1stノーマルを使用せず2ndノーマルに切り替えます
+## Detail Normal Map ディテールノーマルマップ
+
+追加のノーマルマップを利用するときの設定です。Normal Map よりも細かい範囲の、メッシュ表面の微細な凹凸を制御します。
+DetailNormalMap は NormalMap とは異なり、陰影を直接描く機能はありません。凹凸情報は Metallic, Matcap, ToonShade 等に伝達され描画されます。
+
+![image](https://github.com/whiteflare/Unlit_WF_ShaderSuite/assets/44968974/df12095d-08a3-40af-b86b-7b41b28fc145)
+
+- `ミラーXY反転` ではUVが反転している箇所 (ミラーモディファイアを使用した箇所など) にて NormalMap を反転させるオプションです。この設定は NormalMap 側と連動しています。
 - 2ndノーマルマップは効果範囲をマスクテクスチャで指定することができます。`2ndノーマルのマスク` にマスクを設定してください。
 
-## Metallic
+## Metallic メタリック
 
 金属表現についての設定です。Reflection と Specular の設定ができます。
 
@@ -72,21 +78,21 @@ Culling を操作できるバリアントでは `カリングモード` も現�
   - ONLY_SECOND_MAP では、環境マップは使用せず `キューブマップ` のみを使用します。
 - `モノクロ反射` を 0 にすると、環境マップ/キューブマップの明度のみ反映し、色彩は Albedo をそのまま用います。1 にすると環境マップ/キューブマップの色彩をブレンドした色が反射光となります。
 
-## Light Matcap
+## Light Matcap マットキャップ
 
-Matcapについての設定です。UnToonでは MEDIAN_CAP, LIGHT_CAP, SHADOW_CAP の3種類の Matcap を扱うことができます。
+Matcapについての設定です。UnToon では最大2枚のMatcapを使用できます。また Variant を PowerCap にすると最大8枚のMatcapを使用できます。
 
-[![Image from Gyazo](https://i.gyazo.com/c51f16343b19940130730826b17d0406.png)](https://gyazo.com/c51f16343b19940130730826b17d0406)
+![image](https://github.com/whiteflare/Unlit_WF_ShaderSuite/assets/44968974/552f3cbe-41e4-4feb-b5f7-28b79afb96fa)
 
-- `matcapタイプ` から Matcap の種類を選んでください。以下の3種類を使うことができます。
-  - **MEDIAN_CAP** 灰色を基準とした、加算合成(減算合成も)を行う matcap
-  - **LIGHT_CAP** 黒色を基準とした、加算合成を行う matcap
-  - **SHADE_CAP** 白色を基準とした、乗算合成を行う matcap
+- `matcapタイプ` から Matcap の合成モードを選んでください。以下の3種類を使うことができます。
+  - `加算・減算` 加算合成と減算合成を行います。灰色が不動点です。
+  - `加算` 加算合成を行います。黒色が不動点です。
+  - `乗算` 乗算合成を行います。白色が不動点です。
 - matcap画像は `matcapサンプラ` にて指定してください。
 - `matcap色調整` では、matcapサンプラの色調を調整できます。
-- `視差(Parallax)` は matcap の視差について調整できます。1 にすると右目左目で光沢の位置が変化します。0 にすると右目左目で位置が変化しません。金属光沢を matcap で表現する時は大きめの値に、影を matcap で表現する時は小さめの値にすることがおすすめです。シングルパスステレオではない場合は無効です。
+- `視差(Parallax)` は matcap の視差について調整できます。1 にすると右目左目で光沢の位置が変化します。0 にすると右目左目で位置が変化しません。<br>金属光沢を matcap で表現する時は大きめの値に、影を matcap で表現する時は小さめの値にすることがおすすめです。シングルパスステレオではない場合は無効です。
 
-## Lame
+## Lame ラメ
 
 表面にラメ(Lamé, 金属粉)を追加します。
 
@@ -99,64 +105,100 @@ Matcapについての設定です。UnToonでは MEDIAN_CAP, LIGHT_CAP, SHADOW_C
 - `スポットフェード強度` は、ラメの見える範囲を指定します。強くするとカメラに対して正面を向いたラメのみが見えるようになります。
 - `アニメ速度` は、ラメの明滅速度を指定します。値が大きいほど周期が短くなります。値が `0` のとき、明滅せず常に可視になります。
 
-## ToonShade
+## ToonShade トゥーン影
 
 階調影についての設定です。
 
-[![Image from Gyazo](https://i.gyazo.com/9fe3b305a541d98386ae338c1a7a8cf0.png)](https://gyazo.com/9fe3b305a541d98386ae338c1a7a8cf0)
+![image](https://github.com/whiteflare/Unlit_WF_ShaderSuite/assets/44968974/0391efdd-4b0b-478e-a544-5a0ae490fcc3)
 
 - UnToon の ToonShade は、`ベース色` に指定された色が `1影色` および `2影色` となるように描画されます。
-  - 数式で表すと `color.rgb *= 影色.rgb / ベース色.rgb` となっています。
-  - それぞれの色をテクスチャによって指定することもできます。
 - `ベース色` に基準色をスポイトし `影色を自動設定する` の APPLY ボタンを押すと、ベース色を元に1影色および2影色を自動で設定します。
 - `アンチシャドウマスク` は、影のかかりにくい部分を白色、そうではない部分を黒色としたマスクテクスチャを指定します。
   - もっぱらアバターの顔に影をかけないよう指定するためのマスクテクスチャです。
   - 顔マテリアルが他と独立しているのであれば、テクスチャは指定せず `マスク反転` をチェックするだけでも効果があります。(テクスチャ未指定=黒色の状態にてマスク反転するので、全域が白色となり影がかかりにくくなる)
 
-## RimLight
+![image](https://github.com/whiteflare/Unlit_WF_ShaderSuite/assets/44968974/452b1559-49f3-42af-bf46-3e67bc09d8bb)
+
+ToonShade の詳細を ToonShade Advance から設定できます。
+1影2影の位置、および境界ぼかし強度を調整可能です。
+
+## RimLight リムライト
 
 リムライトの設定です。
 
-[![Image from Gyazo](https://i.gyazo.com/36164f282d9cd1cf81f96889d2eebbba.png)](https://gyazo.com/36164f282d9cd1cf81f96889d2eebbba)
+![image](https://github.com/whiteflare/Unlit_WF_ShaderSuite/assets/44968974/39e02fba-4b83-4053-8a5d-fa214c6b1d59)
 
-- `混合タイプ` を ADD(加算合成) と ALPHA(ブレンド) から選ぶことができます。
+- `混合タイプ` を `加算・減算`, `加算`, `アルファ合成` から選ぶことができます。
+- `マスクテクスチャ` には、リムライトを無効にする範囲を黒、有効にする範囲を白にしたマスクテクスチャを指定します。<br>フルカラーテクスチャが利用可能です。リムライト色を指定することもできます。<br>MainTexをリムライトのマスクに流用する場合 `APPLY` のボタンを押すことでも設定することができます。
 - 強度は `強度(マスター)` にて調整できます。方向によって変化させるときはさらに `強度(上)` `強度(横)` `強度(下)` で変化させることもできます。
 
-## Decal Texture
+![image](https://github.com/whiteflare/Unlit_WF_ShaderSuite/assets/44968974/8fb26f1e-a7d0-415c-a4de-91b53a331635)
 
-デカールテクスチャの設定です。Detail Albedo などの詳細マップを使用できます。
+## Overlay Texture オーバーレイテクスチャ
 
-[![Image from Gyazo](https://i.gyazo.com/30dc6d4ba8cebe0401051348e0ad2822.png)](https://gyazo.com/30dc6d4ba8cebe0401051348e0ad2822)
+質感を微調整するテクスチャを設定することができます。Detail Albedo やデカールテクスチャなどの詳細マップはここで設定してください。
 
-- `デカールテクスチャ` にテクスチャを設定してください。Tiling と Offset を MainTexture とは別に指定できます。
+![image](https://github.com/whiteflare/Unlit_WF_ShaderSuite/assets/44968974/94cee256-3e8f-465a-b850-ec76c81a31e3)
+
+- `オーバーレイテクスチャ` にテクスチャを設定してください。Tiling と Offset を MainTexture とは別に指定できます。
 - `UVタイプ` にて Decal Texture の座標系を選ぶことができます。
-    - UV1: MainTextureと同じUV座標系で描画します。
-    - UV2: UV2の座標系で描画します。
-    - SKYBOX: SkyBoxのような天球座標系で描画します。Decal Texture は Latitude-Longitude 型レイアウトとして扱われます。
-    - ANGEL_RING: エンジェルリング matcap 用の座標系です。Y座標を `UV2.y` から参照するUTS互換形式です。`UV2.y` との混合強度は `Custom Parameter 1` で指定します。
-- `混合タイプ` では、Decal Texture のブレンド方法を指定できます。
-    - ALPHA: アルファブレンド
-    - ADD: 加算合成 `base.rgb + decal.rgb`
-    - MUL: 乗算合成 `base.rgb * decal.rgb`
-    - ADD_AND_SUB: 加算合成の亜種で、零点が黒ではなく灰色のものです。 `base.rgb + decal.rgb - GRAY.rgb`
-    - SCREEN: スクリーン合成 `1 - (1 - base,rgb) * (1 - decal.rgb)`
-    - OVERLAY: オーバーレイ合成 `lerp(2 * base.rgb * decal.rgb, 1 - 2 * (1 - base.rgb) * (1 - decal.rgb), step(calcBrightness(base.rgb), 0.5))`
-    - HARD_LIGHT: ハードライト合成 `lerp(2 * base.rgb * decal.rgb, 1 - 2 * (1 - base.rgb) * (1 - decal.rgb), step(calcBrightness(decal.rgb), 0.5))`
+  - UV1: MainTextureと同じUV座標系で描画します。
+  - UV2: UV2の座標系で描画します。
+  - SKYBOX: SkyBoxのような天球座標系で描画します。オーバーレイテクスチャは Latitude-Longitude 型レイアウトとして扱われます。
+  - MATCAP: matcap 用の座標系です。オーバーレイテクスチャを matcap として扱います。
+  - ANGEL_RING: エンジェルリング matcap 用の座標系です。Y座標を `UV2.y` から参照するUTS互換形式です。`UV2.y` との混合強度は `Custom Parameter 1` で指定します。
+- `混合タイプ` では、オーバーレイテクスチャのブレンド方法を指定できます。
+  - ALPHA: アルファブレンド
+  - ADD: 加算合成 `base.rgb + decal.rgb`
+  - MUL: 乗算合成 `base.rgb * decal.rgb`
+  - ADD_AND_SUB: 加算合成の亜種で、零点が黒ではなく灰色のものです。 `base.rgb + decal.rgb - GRAY.rgb`
+  - SCREEN: スクリーン合成 `1 - (1 - base,rgb) * (1 - decal.rgb)`
+  - OVERLAY: オーバーレイ合成 `lerp(2 * base.rgb * decal.rgb, 1 - 2 * (1 - base.rgb) * (1 - decal.rgb), step(calcBrightness(base.rgb), 0.5))`
+  - HARD_LIGHT: ハードライト合成 `lerp(2 * base.rgb * decal.rgb, 1 - 2 * (1 - base.rgb) * (1 - decal.rgb), step(calcBrightness(decal.rgb), 0.5))`
+- `UV外の扱い` ではオーバーレイテクスチャのタイリングについて指定できます。`REPEAT` は繰り返し、`CLIP` はUV外を描画しません。<br>デカールなどのワンポイントとするテクスチャは CLIP とすると便利です。
 
-## Emission
+## Distance Fade 距離フェード
 
-エミッションと EmissiveScroll の設定です。
+メッシュにカメラを近づけたときの塗りつぶし色を指定します。
 
-[![Image from Gyazo](https://i.gyazo.com/2e17ca401f79c9ee8102ca1bb3026873.png)](https://gyazo.com/2e17ca401f79c9ee8102ca1bb3026873)
+![image](https://github.com/whiteflare/Unlit_WF_ShaderSuite/assets/44968974/5ed25020-3ad0-475a-a668-64703655d4d3)
+
+- `フェード距離` にて発動する距離を指定します。フェード距離以下にカメラが近づくと強度max、フェード距離以上にカメラが離れると強度がゼロになります。
+
+## Ambient Occlusion AOマップとライトマップ
+
+Occlusion Map と Lightmap の設定です。
+
+[![Image from Gyazo](https://i.gyazo.com/e604c972ebe14ee159cf1d4abed0ea41.png)](https://gyazo.com/e604c972ebe14ee159cf1d4abed0ea41)
+
+- `オクルージョンマップ` に Occlusion Map を設定してください。
+- Lightmap static を付与したメッシュであればライトマップを読み取ることができます。`ライトマップも使用する` にチェックを入れてください。
+- オクルージョンマップやライトマップの合成にて `明るさ` と `コントラスト` を調整できます。
+
+## Emission エミッション
+
+エミッションの設定です。
+
+![image](https://github.com/whiteflare/Unlit_WF_ShaderSuite/assets/44968974/248d1e07-406d-4762-916b-3edd6416abdf)
 
 - Emission Map および Emission Color を `Emission` に設定してください。
 - `混合タイプ` を ADD(加算合成) と ALPHA(ブレンド) から選ぶことができます。
+
+EmissiveScroll を使用する時は `スクロールを使用する` をチェックしてください。
+
+![image](https://github.com/whiteflare/Unlit_WF_ShaderSuite/assets/44968974/0cef626b-a11f-4cdf-a1c6-f14d11013b80)
+
 - EmissiveScroll の `波形` を数種類から選ぶことができます。
-  - **CONSTANT** スクロールせず、常に最大出力で Emission を適用します。Standard Shader での Emission 設定の代替として使用できます。
-  - **STANDARD**, **SAWTOOTH**. **SIN_WAVE** Emission 設定に応じて、光る部分をスクロールさせます。
 - `方向の種類` では、スクロールするときの座標系を WORLD_SPACE(ワールド空間)、LOCAL_SPACE(ローカル空間)、UV1、UV2 から選ぶことができます。
 
-## Outline
+Emission を AudioLink と連動させるときは `AudioLink を使用する` をチェックしてください。
+
+![image](https://github.com/whiteflare/Unlit_WF_ShaderSuite/assets/44968974/060bd0a8-7de0-4b11-a6a8-53cabc1dd858)
+
+チェックを入れた場合、AudioLink が有効なワールドでは EmissiveScroll を上書きして Emissive AudioLink が使用されます。
+AudioLink が無効なワールドでは Emission および EmissiveScroll が使用されます。もし AudioLink が無効時には Emission 自体を無効にしたい場合は `AudioLink無効時は光らせない` をチェックしてください。
+
+## Outline アウトライン
 
 アウトラインについての設定です。
 
@@ -168,17 +210,20 @@ Matcapについての設定です。UnToonでは MEDIAN_CAP, LIGHT_CAP, SHADOW_C
 - アウトラインの色を `線色テクスチャ` から指定することもできます(UVはMainTextureと同じ)。ブレンド強度は `線色テクスチャとブレンド` にて調整してください。
 - `カメラから遠ざける` を調整することで、アウトラインのメッシュを近づけたり遠ざけたりすることができます。
 
-## Ambient Occlusion
+## Dissolve ディゾルブ
 
-Occlusion Map と Lightmap の設定です。
+メッシュ出現・消去時の特殊効果を設定できます。
 
-[![Image from Gyazo](https://i.gyazo.com/e604c972ebe14ee159cf1d4abed0ea41.png)](https://gyazo.com/e604c972ebe14ee159cf1d4abed0ea41)
+![image](https://github.com/whiteflare/Unlit_WF_ShaderSuite/assets/44968974/b2c1142e-725f-4a3b-88d2-95800ac306d4)
 
-- `オクルージョンマップ` に Occlusion Map を設定してください。
-- Lightmap static を付与したメッシュであればライトマップを読み取ることができます。`ライトマップも使用する` にチェックを入れてください。
-- オクルージョンマップやライトマップの合成にて `明るさ` と `コントラスト` を調整できます。
+- `ディゾルブ` を操作することでメッシュ出現・消去を変化させられます。0 が完全透明、1 が完全不透明です。
+  - この項目を AnimationClip から変更してください。
+- 出現消去の仕方は `制御テクスチャ` にて設定できます。
+  - ディゾルブを 0→1 に変更してメッシュを出現させる場合、黒が最初に出現する場所、白が最後に出現する場所です。
+  - ディゾルブを 1→0 に変更してメッシュを消去させる場合、白が最初に消える場所、黒が最後に消える場所です。
+- `反転` をチェックすると、制御テクスチャの白黒が反転されます。「反転ONかつディゾルブ1→0」のアニメを作ると、最初に出現した場所が最初に消去されるようになります。
 
-## Lit
+## Lit ライト設定
 
 ライトに対する反応の設定です。
 
@@ -192,18 +237,19 @@ Occlusion Map と Lightmap の設定です。
 UnToonのライト応答特性は、次のようにクランプ付き１次関数となっています。`Unlit Intensity` と `Saturate Intensity` は以下のようになります。
 [![Image from Gyazo](https://i.gyazo.com/39af79900c66edcc5ea482a1311da73d.png)](https://gyazo.com/39af79900c66edcc5ea482a1311da73d)
 
-## Lit Advance
+## Lit Advance ライト設定(拡張)
 
 ライティングに関する追加の設定です。通常は変更する必要はありません。
 
 [![Image from Gyazo](https://i.gyazo.com/186b72d1a689fb3b9caccc52ff47c86f.png)](https://gyazo.com/186b72d1a689fb3b9caccc52ff47c86f)
 
 - `太陽光のモード` では、マテリアルが基準とする Realtime Light を選ぶことができます。
-  - **AUTO** ワールドに配置されたライトを元に自動で Realtime Light を選択します。
-  - **ONLY_DIRECTIONAL_LIT** ワールド内の Realtime Directional Light、厳密には Light0 を基準にします。
-  - **ONLY_POINT_LIT** ワールド内の Realtime Directional Light、厳密には Light1 を基準にします。
-  - **CUSTOM_WORLDSPACE** 下欄 `カスタム太陽の方角` `カスタム太陽の高度` で指定されたワールド方向を光源として扱います。
-  - **CUSTOM_LOCALSPACE** 下欄 `カスタム太陽の方角` `カスタム太陽の高度` で指定されたローカル方向を光源として扱います。
+  - **AUTO(自動)**<br>ワールドに配置されたライトを元に自動で Realtime Light を選択します。
+  - **ONLY_DIRECTIONAL_LIT(DirectionalLightのみ)**<br>ワールド内の Realtime Directional Light を基準にします。
+  - **ONLY_POINT_LIT(PointLightのみ)**<br>ワールド内の Realtime Point Light、厳密には Light1 を基準にします。
+  - **CUSTOM_WORLDSPACE(カスタム(ワールド方向))**<br>下欄 `カスタム太陽の方角` `カスタム太陽の高度` で指定されたワールド方向を光源として扱います。
+  - **CUSTOM_LOCALSPACE(カスタム(ローカル方向))**<br>下欄 `カスタム太陽の方角` `カスタム太陽の高度` で指定されたローカル方向を光源として扱います。
+  - **CUSTOM_WORLD_POS(カスタム(ワールド座標))**<br>下欄 `カスタムライトの位置` で指定されたワールド座標を光源として扱います。
 - `逆光補正しない` にチェックすると、光源方向による ToonShade と RimLight の補正をしません。
   - ワールド構造物のように、static かつ大きなメッシュである場合にはチェック推奨です。
 - `メッシュ原点を取得しない` にチェックすると、一部の処理でメッシュ原点を取得しないようになります。
