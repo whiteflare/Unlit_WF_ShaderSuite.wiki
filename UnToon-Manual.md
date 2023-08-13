@@ -227,6 +227,21 @@ Emission を AudioLink と連動させるときは `AudioLink を使用する` �
 チェックを入れた場合、AudioLink が有効なワールドでは EmissiveScroll を上書きして Emissive AudioLink が使用されます。
 AudioLink が無効なワールドでは Emission および EmissiveScroll が使用されます。もし AudioLink が無効時には Emission 自体を無効にしたい場合は `AudioLink無効時は光らせない` をチェックしてください。
 
+## Fog フォグ
+
+メッシュ原点から離れた場所に、指定された色をブレンドします。
+
+![image](https://github.com/whiteflare/Unlit_WF_ShaderSuite/assets/44968974/ec2103a3-f7bf-4c2f-a6b5-95557a89b895)
+
+![image](https://github.com/whiteflare/Unlit_WF_ShaderSuite/assets/44968974/b4579675-ffe2-41e7-950f-e169dfb296f7)
+
+フォグがブレンドされるのは次の条件をいずれも満たした部位です。
+1. 原点から `フェードアウト距離` 以上離れている
+2. 原点よりもカメラから遠い
+
+- メッシュ原点の位置を `フォグ原点の位置(オフセット)` にて微調整できます。
+- フォグ効果範囲の微調整 (縦長にしたい等) には `フォグ範囲のスケール` を調整してください。(1, 1, 1) では等倍で、0.5にするとその座標軸のみフェードアウト距離の数値が半分に(より原点に近い場所からフォグが始まる)ようになります。
+
 ## Dissolve ディゾルブ
 
 メッシュ出現・消去時の特殊効果を設定できます。
