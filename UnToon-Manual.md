@@ -246,7 +246,9 @@ AudioLink が無効なワールドでは Emission および EmissiveScroll が�
 
 メッシュ出現・消去時の特殊効果を設定できます。
 
-![image](https://github.com/whiteflare/Unlit_WF_ShaderSuite/assets/44968974/b2c1142e-725f-4a3b-88d2-95800ac306d4)
+![image](https://github.com/whiteflare/Unlit_WF_ShaderSuite/assets/44968974/49fd5374-3031-4a53-ac89-1db764318c03)
+
+![image](https://github.com/whiteflare/Unlit_WF_ShaderSuite/assets/44968974/ef524a73-013d-4829-8528-b7f6b823772e)
 
 - `ディゾルブ` を操作することでメッシュ出現・消去を変化させられます。0 が完全透明、1 が完全不透明です。
   - この項目を AnimationClip から変更してください。
