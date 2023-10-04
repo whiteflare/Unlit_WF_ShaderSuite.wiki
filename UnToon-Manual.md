@@ -146,7 +146,7 @@ Matcapについての設定です。UnToon では最大2枚のMatcapを使用で
   - もっぱらアバターの顔に影をかけないよう指定するためのマスクテクスチャです。
   - 顔マテリアルが他と独立しているのであれば、テクスチャは指定せず `マスク反転` をチェックするだけでも効果があります。(テクスチャ未指定=黒色の状態にてマスク反転するので、全域が白色となり影がかかりにくくなる)
 
-![image](https://github.com/whiteflare/Unlit_WF_ShaderSuite/assets/44968974/452b1559-49f3-42af-bf46-3e67bc09d8bb)
+![image](https://github.com/whiteflare/Unlit_WF_ShaderSuite/assets/44968974/4c1051d7-5b8c-4af1-a0c2-d2ca8bb7e6c6)
 
 ToonShade の詳細を ToonShade Advance から設定できます。
 1影2影の位置、および境界ぼかし強度を調整可能です。
@@ -161,7 +161,7 @@ ToonShade の詳細を ToonShade Advance から設定できます。
 - `マスクテクスチャ` には、リムライトを無効にする範囲を黒、有効にする範囲を白にしたマスクテクスチャを指定します。<br>フルカラーテクスチャが利用可能です。リムライト色を指定することもできます。<br>MainTexをリムライトのマスクに流用する場合 `APPLY` のボタンを押すことでも設定することができます。
 - 強度は `強度(マスター)` にて調整できます。方向によって変化させるときはさらに `強度(上)` `強度(横)` `強度(下)` で変化させることもできます。
 
-![image](https://github.com/whiteflare/Unlit_WF_ShaderSuite/assets/44968974/8fb26f1e-a7d0-415c-a4de-91b53a331635)
+![image](https://github.com/whiteflare/Unlit_WF_ShaderSuite/assets/44968974/0e9361f5-982e-4678-860b-c05d788e3604)
 
 ## Overlay Texture オーバーレイテクスチャ
 
