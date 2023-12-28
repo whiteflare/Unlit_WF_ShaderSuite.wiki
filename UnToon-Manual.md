@@ -61,6 +61,27 @@ Culling を操作できるバリアントでは `カリングモード` も現�
 
 ![image](https://github.com/whiteflare/Unlit_WF_ShaderSuite/assets/44968974/fb9239d7-8a4e-430c-89b5-c529e0733de9)
 
+## Gradient Map グラデーションマップ
+
+グラデーションマップ用テクスチャをもとに、色をカスタマイズします。
+
+![image](https://github.com/whiteflare/Unlit_WF_ShaderSuite/assets/44968974/4a71b831-59f4-427d-ae91-8638d7f2c79a)
+
+- `グラデーションマップ用テクスチャを作成` ボタンから、専用のテクスチャを作成することができます。<br>
+![image](https://github.com/whiteflare/Unlit_WF_ShaderSuite/assets/44968974/18be66aa-49d4-4ce1-9738-321c441878a0)
+  - グラデーションを編集し `プレビュー` ボタンを押すと、編集内容が一時的に反映されます。この反映は一時的なものなのでマテリアルには保存されずクリアされます。
+  - `保存` ボタンを押すとグラデーションマップ用テクスチャを保存することができます。
+
+## Color Change 色変更
+
+HSVスライダーをもとに、色をカスタマイズします。
+
+![image](https://github.com/whiteflare/Unlit_WF_ShaderSuite/assets/44968974/63c57a14-8988-44af-96af-75f49134533f)
+
+- `色相` `彩度` `明度` のスライダーにて色を調整できます。
+- `ガンマ` を操作するとガンマ補正が掛かります。値が大きくなるほど暗くなり、小さくなるほど明るくなります。
+- `単色化` にチェックを入れると、上記の色調整を行う前に色相を赤に揃えるフィルタが追加されます。
+
 ## Normal Map ノーマルマップ
 
 ノーマルマップについての設定です。ここではメッシュ全体の凹凸を制御します。
