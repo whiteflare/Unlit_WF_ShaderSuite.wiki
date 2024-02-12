@@ -165,13 +165,13 @@ ToonShade の詳細を ToonShade Advance から設定できます。
 
 リムライトの設定です。
 
-![image](https://github.com/whiteflare/Unlit_WF_ShaderSuite/assets/44968974/39e02fba-4b83-4053-8a5d-fa214c6b1d59)
+![image](https://github.com/whiteflare/Unlit_WF_ShaderSuite/assets/44968974/e9a37e97-e977-4d30-8c09-97119192fccf)
 
-- `混合タイプ` を `加算・減算`, `加算`, `アルファ合成` から選ぶことができます。
+- `混合タイプ` を `加算・減算`, `加算`, `アルファ合成`, `乗算` から選ぶことができます。
 - `マスクテクスチャ` には、リムライトを無効にする範囲を黒、有効にする範囲を白にしたマスクテクスチャを指定します。<br>フルカラーテクスチャが利用可能です。リムライト色を指定することもできます。<br>MainTexをリムライトのマスクに流用する場合 `APPLY` のボタンを押すことでも設定することができます。
-- 強度は `強度(マスター)` にて調整できます。方向によって変化させるときはさらに `強度(上)` `強度(横)` `強度(下)` で変化させることもできます。
+- リムライトの太さは `幅` にて調整できます。方向によって変化させるときはさらに `幅(上)` `幅(横)` `幅(下)` で変化させることもできます。
 
-![image](https://github.com/whiteflare/Unlit_WF_ShaderSuite/assets/44968974/0e9361f5-982e-4678-860b-c05d788e3604)
+![image](https://github.com/whiteflare/Unlit_WF_ShaderSuite/assets/44968974/7c82187f-2305-42a0-9582-b0952893a9dd)
 
 ## Overlay Texture オーバーレイテクスチャ
 
