@@ -1,2 +1,2 @@
 Github pages に移転しました。  
-https://whiteflare.github.io/vpm-repos/docs/unlitwf/UnToon-Overview
+https://whiteflare.github.io/vpm-repos/docs/unlitwf/Manual-UnToon
